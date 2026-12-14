@@ -39,7 +39,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 import com.priyanallan.vocabflash.db.ProgressRepository
@@ -53,23 +57,119 @@ import com.priyanallan.vocabflash.domain.buildStudyQueue
 import com.priyanallan.vocabflash.domain.computeDeckProgress
 import com.priyanallan.vocabflash.domain.deckProgress
 import com.priyanallan.vocabflash.domain.difficulty
+import com.priyanallan.vocabflash.domain.genderDrillCount
 import com.priyanallan.vocabflash.domain.localDayKey
 import com.priyanallan.vocabflash.domain.studyCards
-import com.priyanallan.vocabflash.theme.KlarrGradient
+import com.priyanallan.vocabflash.theme.Ink
+import com.priyanallan.vocabflash.theme.SageDeep
+import com.priyanallan.vocabflash.theme.SageSurface
+import com.priyanallan.vocabflash.theme.SkillHoeren
+import com.priyanallan.vocabflash.theme.SkillLesen
+import com.priyanallan.vocabflash.theme.SkillSchreiben
+import com.priyanallan.vocabflash.theme.SkillSprechen
 import com.priyanallan.vocabflash.theme.difficultyColor
 import kotlin.math.roundToInt
 
-/** Home screen: one Deck per level, each with a Difficulty indicator at the bottom (D33/D38). */
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalTime::class)
+/** An editorial two-tone headline: bold grotesk line + serif italic accent (D68). */
 @Composable
-fun DeckListScreen(
+private fun EditorialHeadline(first: String, accent: String) {
+    Text(
+        buildString { append(first).append('\n') },
+        style = MaterialTheme.typography.headlineLarge.copy(
+            fontWeight = FontWeight.Black,
+            letterSpacing = 0.sp,
+            lineHeight = 40.sp,
+        ),
+    )
+    Text(
+        accent,
+        style = MaterialTheme.typography.headlineLarge.copy(
+            fontFamily = FontFamily.Serif,
+            fontStyle = FontStyle.Italic,
+            fontWeight = FontWeight.SemiBold,
+            color = SageDeep,
+            letterSpacing = 0.sp,
+            lineHeight = 40.sp,
+        ),
+    )
+}
+
+/** One numbered library card: icon chip, title, subtitle, count + arrow (D68). */
+@Composable
+private fun LibraryCard(
+    number: String,
+    icon: @Composable () -> Unit,
+    title: String,
+    subtitle: String,
+    count: String,
+    badge: (@Composable () -> Unit)? = null,
+    onClick: () -> Unit,
+) {
+    Surface(
+        shape = RoundedCornerShape(22.dp),
+        color = SageSurface,
+        contentColor = Ink,
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
+    ) {
+        Column(Modifier.fillMaxWidth().padding(18.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .background(Color.White.copy(alpha = 0.75f)),
+                    contentAlignment = Alignment.Center,
+                ) { icon() }
+                Spacer(Modifier.weight(1f))
+                Text(number, style = MaterialTheme.typography.labelMedium, modifier = Modifier.alpha(0.5f))
+            }
+            Spacer(Modifier.height(22.dp))
+            Text(
+                title,
+                style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+            )
+            Text(
+                subtitle,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.alpha(0.75f).padding(top = 2.dp),
+            )
+            Spacer(Modifier.height(16.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(count, style = MaterialTheme.typography.labelMedium, modifier = Modifier.alpha(0.7f))
+                badge?.let {
+                    Spacer(Modifier.width(10.dp))
+                    it()
+                }
+                Spacer(Modifier.weight(1f))
+                Surface(
+                    shape = CircleShape,
+                    color = Color.White.copy(alpha = 0.75f),
+                    contentColor = Ink,
+                ) {
+                    Text(
+                        "\u2192",
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** Home screen: the video's library — Vocab, Grammar and Quizzes (D68). */
+@OptIn(ExperimentalTime::class)
+@Composable
+fun LibraryScreen(
     entries: List<Entry>,
     maxLevel: Level,
     repository: ProgressRepository?,
     grammarCount: Int,
     onStart: () -> Unit,
     onOpenGrammar: () -> Unit,
-) {    val cards = remember(repository, entries) { repository?.allCards().orEmpty() }
+    onOpenQuizzes: () -> Unit,
+) {
+    val cards = remember(repository, entries) { repository?.allCards().orEmpty() }
     val now = remember { Clock.System.now().toEpochMilliseconds() }
     val day = remember(now) { localDayKey(now) }
     val newPerDay = remember(repository) { repository?.newPerDay() ?: DEFAULT_NEW_PER_DAY }
@@ -93,111 +193,74 @@ fun DeckListScreen(
 
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Text("Today", style = MaterialTheme.typography.headlineMedium)
         Text(
-            "${queue.all.size} cards ready — ${queue.due.size} due · ${queue.new.size} new " +
-                "(daily limit caps new cards only, at $newPerDay/day)",
+            "KEEP YOUR GERMAN MOVING",
+            style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 2.sp),
+            modifier = Modifier.alpha(0.55f),
+        )
+        EditorialHeadline(first = "A little German.", accent = "Every day.")
+        Text(
+            "Choose your path and build lasting confidence, one focused session at a time.",
             style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.alpha(0.75f),
         )
 
-        Card(
-            shape = MaterialTheme.shapes.large,
-            elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Box(Modifier.fillMaxWidth().padding(20.dp)) {
-                Column(Modifier.fillMaxWidth()) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(
-                            modifier = Modifier
-                                .size(46.dp)
-                                .clip(CircleShape)
-                                .background(KlarrGradient),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(
-                                maxLevel.code,
-                                style = MaterialTheme.typography.titleMedium,
-                                color = Color.White,
-                            )
-                        }
-                        Spacer(Modifier.width(16.dp))
-                        Column {
-                            Text(
-                                "${queue.due.size} due · ${queue.new.size} new",
-                                style = MaterialTheme.typography.titleMedium,
-                            )
-                            Text(
-                                "${entries.size} words · ${progress.seen} seen · ${progress.mastered} mastered",
-                                style = MaterialTheme.typography.bodySmall,
-                                modifier = Modifier.alpha(0.65f),
-                            )
-                        }
-                    }
-                    Spacer(Modifier.height(16.dp))
-                    Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) {
-                        Text(if (queue.all.isEmpty()) "Nothing due — study anyway" else "Start study")
-                    }
-                }
-                // Difficulty sits in the card's top-right corner, so it stays put on wide screens.
+        Spacer(Modifier.height(4.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("Your library", style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.weight(1f))
+            Text(
+                "$maxLevel · Ready when you are",
+                style = MaterialTheme.typography.labelMedium,
+                modifier = Modifier.alpha(0.55f),
+            )
+        }
+
+        LibraryCard(
+            number = "01",
+            icon = { Text(maxLevel.code, style = MaterialTheme.typography.titleSmall, color = Ink) },
+            title = maxLevel.code,
+            subtitle = "Vocabulary for everyday confidence",
+            count = "${queue.all.size} cards ready · ${queue.due.size} due · ${queue.new.size} new",
+            badge = {
                 Surface(
                     shape = CircleShape,
-                    color = difficultyColor(difficulty).copy(alpha = 0.28f),
-                    contentColor = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.align(Alignment.TopEnd),
+                    color = difficultyColor(difficulty).copy(alpha = 0.30f),
+                    contentColor = Ink,
                 ) {
                     Text(
                         difficulty.label,
-                        style = MaterialTheme.typography.labelMedium,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+                        style = MaterialTheme.typography.labelSmall,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
                     )
                 }
-            }
-        }
-
-        Text(
-            "Everything up to ${maxLevel.code} is included. Change the level in Settings.",
-            style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.alpha(0.6f),
+            },
+            onClick = onStart,
+        )
+        LibraryCard(
+            number = "02",
+            icon = { Text("\u00A7", style = MaterialTheme.typography.titleMedium, color = Ink) },
+            title = "Grammar",
+            subtitle = "Clear rules, patterns, and examples",
+            count = "$grammarCount cheat sheets",
+            onClick = onOpenGrammar,
+        )
+        LibraryCard(
+            number = "03",
+            icon = { Text("?", style = MaterialTheme.typography.titleMedium, color = Ink) },
+            title = "Quizzes",
+            subtitle = "Train all four language skills",
+            count = "Der Die Das + Mock Tests (4 skills)",
+            onClick = onOpenQuizzes,
         )
 
-        // Grammar Deck (D58): browse-only reference, sits below the vocabulary deck.
-        Card(
-            shape = MaterialTheme.shapes.large,
-            elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
-            modifier = Modifier.fillMaxWidth().clickable(onClick = onOpenGrammar),
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(20.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(46.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        "§",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                }
-                Spacer(Modifier.width(16.dp))
-                Column(Modifier.weight(1f)) {
-                    Text("Grammar", style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        "$grammarCount concepts up to ${maxLevel.code} · levels are separate decks",
-                        style = MaterialTheme.typography.bodySmall,
-                        modifier = Modifier.alpha(0.65f),
-                    )
-                }
-                Text("›", style = MaterialTheme.typography.titleLarge, modifier = Modifier.alpha(0.5f))
-            }
-        }
+        Text(
+            "Deutsche. Blick für Blick. — study streaks live in My Progress.",
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.alpha(0.55f).padding(top = 4.dp),
+        )
     }
 }
 /** My Progress (D17): words seen · correct · needing repetition. */
@@ -233,6 +296,8 @@ fun SettingsScreen(
     onMaxLevelChange: (Level) -> Unit,
     darkTheme: Boolean,
     onToggleTheme: () -> Unit,
+    handsfree: Boolean,
+    onHandsfreeChange: (Boolean) -> Unit,
 ) {
     var newPerDay by remember { mutableStateOf(repository?.newPerDay() ?: DEFAULT_NEW_PER_DAY) }
     val sliderIndex = SupportedLevels.indexOf(maxLevel).coerceAtLeast(0).toFloat()
@@ -305,6 +370,20 @@ fun SettingsScreen(
                     repository?.setNewPerDay(newPerDay)
                 },
             ) { Text("+") }
+        }
+
+        Spacer(Modifier.height(8.dp))
+        Text("Handsfree", style = MaterialTheme.typography.titleMedium)
+        Text(
+            "Vocab sessions run unattended: the question is read twice, the card flips, " +
+                "the answer is read twice, then the next card. Any tap takes back control. (D69)",
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.alpha(0.65f),
+        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("Read cards aloud and advance automatically", style = MaterialTheme.typography.bodyLarge)
+            Spacer(Modifier.weight(1f))
+            Switch(checked = handsfree, onCheckedChange = onHandsfreeChange)
         }
 
         Spacer(Modifier.height(8.dp))
@@ -449,52 +528,164 @@ fun ReviewDeckScreen(
     }
 }
 
+/** Quizzes home (D67): Der Die Das and Mock Tests, as the video's library cards. */
+@Composable
+fun QuizzesScreen(
+    entries: List<Entry>,
+    onOpenDerDieDas: () -> Unit,
+    onOpenMockTests: () -> Unit,
+) {
+    val nounCount = remember(entries) { genderDrillCount(entries) }
+    Column(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Text(
+            "KEEP SHARP",
+            style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 2.sp),
+            modifier = Modifier.alpha(0.55f),
+        )
+        EditorialHeadline(first = "Train the rules.", accent = "Beat the exam.")
+        Text(
+            "Two decks: the article drill, and the four exam skills.",
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.alpha(0.75f),
+        )
+        Spacer(Modifier.height(4.dp))
+        Text("Your quizzes", style = MaterialTheme.typography.titleMedium)
+        LibraryCard(
+            number = "01",
+            icon = { Text("der", style = MaterialTheme.typography.titleSmall, color = Ink) },
+            title = "Der Die Das",
+            subtitle = "Every noun, one article. Pick the right one.",
+            count = "$nounCount nouns to drill",
+            onClick = onOpenDerDieDas,
+        )
+        LibraryCard(
+            number = "02",
+            icon = { Text("B1", style = MaterialTheme.typography.titleSmall, color = Ink) },
+            title = "Mock Tests",
+            subtitle = "Telc & Goethe practice papers",
+            count = "4 skills · Sprechen, Schreiben, Hören, Lesen",
+            onClick = onOpenMockTests,
+        )
+    }
+}
+
+/** The four exam papers (D67), in the exam's own order: Sprechen, Schreiben, Hören, Lesen. */
+private data class ExamSkill(
+    val eyebrow: String,
+    val title: String,
+    val subtitle: String,
+    val difficulty: String,
+    val color: Color,
+)
+
+private val EXAM_SKILLS = listOf(
+    ExamSkill("SPRECHEN", "Sprechen", "Build confident answers", "Hard", SkillSprechen),
+    ExamSkill("SCHREIBEN", "Schreiben", "Connect clear sentences", "Hard", SkillSchreiben),
+    ExamSkill("HÖREN", "Hören", "Recognise what you hear", "Medium", SkillHoeren),
+    ExamSkill("LESEN", "Lesen", "Read for detail", "Medium", SkillLesen),
+)
+
 /**
- * Test (D37): a shuffled set of Cards the learner has *already seen* (reps > 0), taken across the
- * selected levels. Starts the same flip-and-rate flow as deck/review study, without the daily cap.
+ * Mock Tests (D67): one skill card per exam paper, styled like the video's "Choose a skill"
+ * screen. Card content arrives with the owner's Goethe mock-test PDFs / open exam data (D70);
+ * until then the cards show an honest empty state.
  */
 @Composable
-fun TestScreen(
-    repository: ProgressRepository?,
+fun MockTestsScreen(
     entries: List<Entry>,
-    onStudy: (List<StudyCard>) -> Unit,
 ) {
-    val byId = remember(entries) { entries.associateBy { it.id } }
-    val testCards = remember(repository, entries) {
-        repository?.allCards().orEmpty()
-            .filter { it.reps > 0 }
-            .mapNotNull { progress ->
-                byId[progress.entryId]?.let { entry -> StudyCard(entry, progress.mode) }
-            }
-            .shuffled()
-            .take(10)
-    }
-
     Column(
-        modifier = Modifier.fillMaxSize().padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Text("Test", style = MaterialTheme.typography.headlineMedium)
         Text(
-            "Random cards from the words you've already seen",
-            style = MaterialTheme.typography.bodyMedium,
+            "B1 SKILLS",
+            style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 2.sp),
+            modifier = Modifier.alpha(0.55f),
         )
-        if (testCards.isEmpty()) {
+        EditorialHeadline(first = "Choose a skill.", accent = "Test yourself.")
+        Text(
+            "Practice listening, speaking, writing, and reading in focused rounds.",
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.alpha(0.75f),
+        )
+        Spacer(Modifier.height(4.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("Your skills", style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.weight(1f))
             Text(
-                "Nothing to test yet. Study a deck first — the Test uses cards you've already seen.",
-                style = MaterialTheme.typography.bodyLarge,
+                "No tests loaded yet",
+                style = MaterialTheme.typography.labelMedium,
+                modifier = Modifier.alpha(0.55f),
             )
-        } else {
-            Button(onClick = { onStudy(testCards) }, modifier = Modifier.fillMaxWidth()) {
-                Text("Start test (${testCards.size} cards)")
-            }
-            testCards.forEach { card ->
-                Text(
-                    "${card.entry.displayForm} — ${card.entry.translations.firstOrNull().orEmpty()} " +
-                        "(${card.mode.label})",
-                    style = MaterialTheme.typography.bodyLarge,
-                )
+        }
+        EXAM_SKILLS.forEach { skill ->
+            Surface(
+                shape = RoundedCornerShape(22.dp),
+                color = skill.color,
+                contentColor = Ink,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(Modifier.fillMaxWidth().padding(18.dp)) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            skill.eyebrow,
+                            style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.5.sp),
+                            modifier = Modifier.alpha(0.7f),
+                        )
+                        Spacer(Modifier.weight(1f))
+                        Surface(
+                            shape = CircleShape,
+                            color = Color.White.copy(alpha = 0.7f),
+                            contentColor = Ink,
+                        ) {
+                            Text(
+                                "• ${skill.difficulty}",
+                                style = MaterialTheme.typography.labelSmall,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(18.dp))
+                    Text(
+                        skill.title,
+                        style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                    )
+                    Text(
+                        skill.subtitle,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.alpha(0.8f),
+                    )
+                    Spacer(Modifier.height(16.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            "No cards yet — arrives with the mock-test data",
+                            style = MaterialTheme.typography.labelMedium,
+                            modifier = Modifier.alpha(0.7f),
+                        )
+                        Spacer(Modifier.weight(1f))
+                        Surface(
+                            shape = CircleShape,
+                            color = Color.White.copy(alpha = 0.7f),
+                            contentColor = Ink,
+                        ) {
+                            Text(
+                                "\u2192",
+                                style = MaterialTheme.typography.titleMedium,
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+                            )
+                        }
+                    }
+                }
             }
         }
+        Text(
+            "Exam papers follow the Goethe/telc pattern: Sprechen, Schreiben, Hören, Lesen (D67).",
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.alpha(0.55f),
+        )
     }
 }

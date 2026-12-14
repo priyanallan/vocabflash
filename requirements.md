@@ -229,6 +229,53 @@ exist in `2026.10-public.9`.
 - Inflected-form lines (`lohnt`, `schäme`, `verlobte`) are **never** re-headed as `sich lohnt`; an
   inflected row still resolves its meaning through the reflexive reading of its base lemma.
 
+### Round 15 — Quizzes deck, deck redesign, Handsfree
+
+**D66. The der/die/das Gender Drill leaves the Vocab deck.** The GenderDrill StudyMode (D8) is removed
+from the level decks' card mix: nouns are studied with their article attached (`die Gewohnheit`), not
+quizzed on it inside the vocab flow. The mode survives as content for the new Quizzes deck (D67) —
+der/die/das becomes its own drill deck there, so the exercise is not lost, only re-homed.
+
+**D67. Quizzes — a new deck under Grammar's menu, opening on two sub-decks.**
+Opening *Quizzes* shows: **Der Die Das** (article drill over nouns, reusing the D8 gender-drill
+mechanics) and **Mock Tests** (Telc & Goethe practice papers, PDFs supplied by the owner; processed
+into offline data at build time — the same build-time-only pipeline as the Dataset, ADR-0005).
+Mock-test content follows the exam's four-paper pattern — **Sprechen, Schreiben, Hören, Lesen** —
+each paper appearing as its own skill card/sub-deck inside Mock Tests (colours per the new design:
+Hören blue, Sprechen orange, Schreiben purple, Lesen yellow). Nothing exam-derived is committed
+without a licence check (ADR-0002 principle); the mock-test PDFs are third-party material and the
+cards derived from them must be owner-local content, not bundled, unless the source is confirmed
+openly licensed.
+
+**D68. Home is a library of three decks; study screen is redesigned.** Home shows three cards —
+**B1** (vocab), **Grammar** (cheat sheets), **Quizzes** (four skills) — following the video design:
+editorial serif/grotesk headline ("A little German. Every day."), soft green pastel palette, numbered
+deck cards with level chip / icon / subtitle / card-count / arrow. The study screen adopts the video's
+chrome: topic-labelled big card (GERMAN/ENGLISH side chips), 🔊 speaker on the card, "Today's session
+n/5" progress line, Previous · ·· More · Next-card action row, and a DE⇄EN direction toggle in the
+top bar. Grammar's cheat-sheet grid and detail sheets already match the video's pattern.
+
+**D69. Handsfree — a Settings toggle that plays a session unattended.** When on, the Study screen
+runs itself: the question is spoken twice, the card auto-reveals, the answer is spoken twice, then the
+card auto-advances after a short pause; the user needs no taps (useful hands-busy, e.g. cooking/
+commuting). Built on D64 TTS only; tapping the screen or pressing back cancels the run-through.
+Scheduling: read question ×2 → pause → flip → read answer ×2 → pause ≈ answer duration → next card.
+Pairs naturally with the DE⇄EN direction (D68) to train listening first.
+
+**D70. Two-app strategy — public vocabflash + a private Goethe replica.** The public repo keeps only
+openly-licensed content (ADR-0007). A second, **local-only** project — a replica of vocabflash with
+the same new design (D68) — carries the private Goethe Wortliste material (A1/A2/B1) and Goethe mock
+tests, and is never pushed to any remote. Shared work (redesign, Handsfree, Quizzes scaffolding,
+der/die/das move) is built **first in public vocabflash** using open mock-exam data, then the repo is
+copied and the dataset swapped; the private app must never redistribute Goethe-derived content
+(ADR-0002 principle applies even harder there).
+
+**D71. Vocab stays one deck per level — no topic sub-decks.** The bundled open dataset carries no
+topic metadata (`dataset.json` entries have no `topic` field), so the video's topic sub-decks
+("Im Alltag", …) are out of scope; the study-screen title shows the level/deck instead.
+
+**D72. Handsfree is vocab-only for v1.** Grammar and Quizzes screens keep manual control.
+
 **D15. Onboarding — single screen: level picker + "study all my levels" toggle.**
 Level selection only filters which Entries become Cards; freely changeable. Placement quiz deferred.
 

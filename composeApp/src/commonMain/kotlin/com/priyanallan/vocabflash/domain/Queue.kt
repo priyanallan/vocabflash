@@ -19,6 +19,9 @@ const val SETTING_ENABLED_LEVELS: String = "enabled_levels"
 /** Setting key for the highest CEFR level the learner studies (D45). */
 const val SETTING_MAX_LEVEL: String = "max_level"
 
+/** Handsfree playback (D69): "1" = session runs unattended. */
+const val SETTING_HANDSFREE: String = "handsfree"
+
 /**
  * A calendar day key (`YYYY-MM-DD`) in the given time zone.
  * The day boundary is **local midnight** — the daily new-Card allowance resets then (D14).

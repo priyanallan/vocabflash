@@ -33,30 +33,33 @@ import com.priyanallan.vocabflash.domain.GrammarConcept
 import com.priyanallan.vocabflash.domain.Level
 import com.priyanallan.vocabflash.domain.StudyCard
 import com.priyanallan.vocabflash.domain.SupportedLevels
+import com.priyanallan.vocabflash.domain.genderDrillCards
 import com.priyanallan.vocabflash.domain.studyCards
 import com.priyanallan.vocabflash.platform.PlatformBackHandler
 import com.priyanallan.vocabflash.db.ProgressRepository
 import com.priyanallan.vocabflash.theme.KlarrBackground
 import com.priyanallan.vocabflash.theme.KlarrTheme
 import com.priyanallan.vocabflash.ui.AttributionsScreen
-import com.priyanallan.vocabflash.ui.DeckListScreen
+import com.priyanallan.vocabflash.ui.LibraryScreen
 import com.priyanallan.vocabflash.ui.GrammarConceptScreen
 import com.priyanallan.vocabflash.ui.GrammarGridScreen
+import com.priyanallan.vocabflash.ui.MockTestsScreen
 import com.priyanallan.vocabflash.ui.ProgressScreen
+import com.priyanallan.vocabflash.ui.QuizzesScreen
 import com.priyanallan.vocabflash.ui.ReviewDeckScreen
 import com.priyanallan.vocabflash.ui.SettingsScreen
 import com.priyanallan.vocabflash.ui.StudyScreen
-import com.priyanallan.vocabflash.ui.TestScreen
 
 
-/** Destinations. `Decks` is the home screen (D33). */
+/** Destinations. `Decks` is the home screen (D33/D68 — the three-deck library). */
 sealed interface Screen {
     data object Decks : Screen
     data class Study(val level: Level) : Screen
     data object Review : Screen
     data object ReviewStudy : Screen
-    data object Test : Screen
-    data object TestStudy : Screen
+    data object Quizzes : Screen
+    data object MockTests : Screen
+    data class QuizStudy(val title: String, val cards: List<StudyCard>) : Screen
     data object Progress : Screen
     data object Settings : Screen
     data object Attributions : Screen
@@ -99,10 +102,10 @@ private fun AppRoot(
 ) {    var screen by remember { mutableStateOf<Screen>(Screen.Decks) }
     var menuOpen by remember { mutableStateOf(false) }
     var reviewCards by remember { mutableStateOf<List<StudyCard>>(emptyList()) }
-    var testCards by remember { mutableStateOf<List<StudyCard>>(emptyList()) }
     var maxLevel by remember(repository) {
         mutableStateOf(repository?.maxLevel() ?: SupportedLevels.last())
     }
+    var handsfreeOn by remember(repository) { mutableStateOf(repository?.handsfree() ?: false) }
     val visibleEntries = remember(entries, maxLevel) {
         entries.filter { it.level.ordinal <= maxLevel.ordinal }
     }
@@ -138,19 +141,12 @@ private fun AppRoot(
                         IconButton(onClick = { menuOpen = true }) { Text("\u22EE") }
                         DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                             DropdownMenuItem(
-                                text = { Text("Grammar") },
-                                onClick = { menuOpen = false; screen = Screen.Grammar },
-                            )
-                            DropdownMenuItem(
-                                text = { Text("My Progress") },                                onClick = { menuOpen = false; screen = Screen.Progress },
+                                text = { Text("My Progress") },
+                                onClick = { menuOpen = false; screen = Screen.Progress },
                             )
                             DropdownMenuItem(
                                 text = { Text("Review") },
                                 onClick = { menuOpen = false; screen = Screen.Review },
-                            )
-                            DropdownMenuItem(
-                                text = { Text("Test") },
-                                onClick = { menuOpen = false; screen = Screen.Test },
                             )
                             DropdownMenuItem(
                                 text = { Text("Settings") },
@@ -168,13 +164,32 @@ private fun AppRoot(
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             when (val s = screen) {
-                is Screen.Decks -> DeckListScreen(
+                is Screen.Decks -> LibraryScreen(
                     entries = visibleEntries,
                     maxLevel = maxLevel,
                     repository = repository,
                     grammarCount = grammar.concepts.count { it.level.ordinal <= maxLevel.ordinal },
                     onStart = { screen = Screen.Study(maxLevel) },
                     onOpenGrammar = { grammarLevel = maxLevel; screen = Screen.Grammar },
+                    onOpenQuizzes = { screen = Screen.Quizzes },
+                )
+                is Screen.Quizzes -> QuizzesScreen(
+                    entries = visibleEntries,
+                    onOpenDerDieDas = {
+                        screen = Screen.QuizStudy(
+                            title = "Der Die Das",
+                            cards = genderDrillCards(visibleEntries).shuffled(),
+                        )
+                    },
+                    onOpenMockTests = { screen = Screen.MockTests },
+                )
+                is Screen.MockTests -> MockTestsScreen(entries = visibleEntries)
+                is Screen.QuizStudy -> StudyScreen(
+                    cards = s.cards,
+                    repository = repository,
+                    applyDailyLimit = false,
+                    lookupEntry = { word -> entryByLemma[word.lowercase()] },
+                    onDone = { screen = Screen.Quizzes },
                 )
                 is Screen.Grammar -> GrammarGridScreen(
                     content = grammar,
@@ -199,6 +214,7 @@ private fun AppRoot(
                     cards = studyCards(visibleEntries),
                     repository = repository,
                     lookupEntry = { word -> entryByLemma[word.lowercase()] },
+                    handsfree = handsfreeOn,
                     onDone = { screen = Screen.Decks },
                 )
                 is Screen.Review -> ReviewDeckScreen(
@@ -214,22 +230,8 @@ private fun AppRoot(
                     repository = repository,
                     applyDailyLimit = false,
                     lookupEntry = { word -> entryByLemma[word.lowercase()] },
+                    handsfree = handsfreeOn,
                     onDone = { screen = Screen.Review },
-                )
-                is Screen.Test -> TestScreen(
-                    repository = repository,
-                    entries = visibleEntries,
-                    onStudy = { cards ->
-                        testCards = cards
-                        screen = Screen.TestStudy
-                    },
-                )
-                is Screen.TestStudy -> StudyScreen(
-                    cards = testCards,
-                    repository = repository,
-                    applyDailyLimit = false,
-                    lookupEntry = { word -> entryByLemma[word.lowercase()] },
-                    onDone = { screen = Screen.Test },
                 )
                 is Screen.Progress -> ProgressScreen(repository, entries)
                 is Screen.Settings -> SettingsScreen(
@@ -241,6 +243,11 @@ private fun AppRoot(
                     },
                     darkTheme = darkTheme,
                     onToggleTheme = onToggleTheme,
+                    handsfree = handsfreeOn,
+                    onHandsfreeChange = { on ->
+                        handsfreeOn = on
+                        repository?.setHandsfree(on)
+                    },
                 )
                 is Screen.Attributions -> AttributionsScreen()
             }
@@ -249,14 +256,15 @@ private fun AppRoot(
 }
 
 private fun titleFor(screen: Screen): String = when (screen) {
-    is Screen.Decks -> "Vocab Flash"
+    is Screen.Decks -> "Wort"
     is Screen.Study -> "${screen.level.code} Deck"
     is Screen.Grammar -> "Grammar"
     is Screen.GrammarDetail -> "Grammar"
     is Screen.Review -> "Review"
     is Screen.ReviewStudy -> "Review"
-    is Screen.Test -> "Test"
-    is Screen.TestStudy -> "Test"
+    is Screen.Quizzes -> "Quizzes"
+    is Screen.MockTests -> "Mock Tests"
+    is Screen.QuizStudy -> screen.title
     is Screen.Progress -> "My Progress"
     is Screen.Settings -> "Settings"
     is Screen.Attributions -> "Attribution"

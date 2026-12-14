@@ -174,9 +174,19 @@ class Deck(val level: Level, val cards: List<Card>) {
 /** Levels currently shipped — B2 is not in the bundled open dataset yet (D10). */
 val SupportedLevels: List<Level> = listOf(Level.A1, Level.A2, Level.B1)
 
-/** Study modes active in v1 (D8). Gender drill only applies to nouns. */
+/** Study modes active in the Vocab deck (D66 — the Gender Drill moved to the Quizzes deck). */
 val ActiveStudyModes: List<StudyMode> =
-    listOf(StudyMode.Recognition, StudyMode.Production, StudyMode.GenderDrill)
+    listOf(StudyMode.Recognition, StudyMode.Production)
+
+/**
+ * Cards for the Quizzes deck's "Der Die Das" drill (D67): one GenderDrill Card per noun.
+ * The mechanics are the old D8 gender drill, re-homed out of the vocab flow.
+ */
+fun genderDrillCards(entries: List<Entry>): List<StudyCard> =
+    studyCards(entries, modes = listOf(StudyMode.GenderDrill))
+
+/** Noun count available for the Der-Die-Das drill. */
+fun genderDrillCount(entries: List<Entry>): Int = entries.count { it.article != null }
 
 /** One Card to study: an Entry asked in one StudyMode. */
 data class StudyCard(val entry: Entry, val mode: StudyMode)

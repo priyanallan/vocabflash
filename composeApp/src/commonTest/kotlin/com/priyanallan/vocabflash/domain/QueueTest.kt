@@ -96,19 +96,19 @@ class QueueTest {
 
     @Test
     fun spacingKeepsAnEntrysModesApart() {
-        // 4 entries x 3 modes: a gap of 3 is satisfiable (3 entries could never satisfy it).
+        // D66: the vocab mix is Recognition + Production (2 modes per Entry).
         val entries = listOf(
             Entry("a1-haus", "Haus", PartOfSpeech.Noun, Level.A1, article = "das"),
             Entry("a1-baum", "Baum", PartOfSpeech.Noun, Level.A1, article = "der"),
             Entry("a1-tisch", "Tisch", PartOfSpeech.Noun, Level.A1, article = "der"),
             Entry("a1-stuhl", "Stuhl", PartOfSpeech.Noun, Level.A1, article = "der"),
         )
-        // Entry-by-entry order: e1 x3, e2 x3, e3 x3, e4 x3.
+        // Entry-by-entry order: e1 x2, e2 x2, e3 x2, e4 x2.
         val ordered = entries.flatMap { entry -> studyCards(listOf(entry)) }
 
         val spaced = spaceOut(ordered, minGap = 3)
 
-        assertEquals(12, spaced.size)
+        assertEquals(8, spaced.size)
         spaced.forEachIndexed { i, card ->
             val gap = spaced.subList(maxOf(0, i - 3), i)
             assertTrue(

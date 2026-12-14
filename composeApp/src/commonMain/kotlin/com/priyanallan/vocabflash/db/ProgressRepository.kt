@@ -6,6 +6,7 @@ import com.priyanallan.vocabflash.domain.CardState
 import com.priyanallan.vocabflash.domain.DEFAULT_NEW_PER_DAY
 import com.priyanallan.vocabflash.domain.Level
 import com.priyanallan.vocabflash.domain.SETTING_ENABLED_LEVELS
+import com.priyanallan.vocabflash.domain.SETTING_HANDSFREE
 import com.priyanallan.vocabflash.domain.SETTING_MAX_LEVEL
 import com.priyanallan.vocabflash.domain.SETTING_NEW_PER_DAY
 import com.priyanallan.vocabflash.domain.ScheduleState
@@ -150,4 +151,9 @@ class ProgressRepository(driver: SqlDriver) {
     }
 
     fun setMaxLevel(level: Level) = setSetting(SETTING_MAX_LEVEL, level.code)
+
+    /** Handsfree playback (D69): the session runs unattended in the Study screen. */
+    fun handsfree(): Boolean = getSetting(SETTING_HANDSFREE, "0") == "1"
+
+    fun setHandsfree(on: Boolean) = setSetting(SETTING_HANDSFREE, if (on) "1" else "0")
 }

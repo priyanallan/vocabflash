@@ -2,6 +2,7 @@ package com.priyanallan.vocabflash.domain
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 /** Reference-vector checks for the hand-rolled FSRS-6 scheduler (see ADR-0001). */
 class FsrsTest {
@@ -41,6 +42,6 @@ class FsrsTest {
     fun previewIntervalsAreOrdered() {
         val preview = Fsrs.previewIntervals(null, 0)
         // For a new card, Easy should schedule at least as far out as Good.
-        assert(preview.getValue(Rating.Easy) >= preview.getValue(Rating.Good))
+        assertTrue(preview.getValue(Rating.Easy) >= preview.getValue(Rating.Good))
     }
 }

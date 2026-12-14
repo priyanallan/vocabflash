@@ -23,14 +23,26 @@ import com.priyanallan.vocabflash.resources.poppins_regular
 import com.priyanallan.vocabflash.resources.poppins_semibold
 import org.jetbrains.compose.resources.Font
 
-// ── Klarr palette (D29) ────────────────────────────────────────────────────────
+// ── Wort palette (D68 — the new library design; light scheme only) ────────────
+// The video design is a cream page with soft sage-green surfaces, dark ink text and a
+// deep-green serif accent. Purple/coral stay in the dark scheme.
 val Purple = Color(0xFF7C5CFF)
 val Coral = Color(0xFFFFB199)
 val Lavender = Color(0xFFC9B8FF)
-val OffWhite = Color(0xFFFDFCFA)
-val Ink = Color(0xFF1A1A1F)
+val OffWhite = Color(0xFFFAF9F2)
+val Ink = Color(0xFF1F2419)
 private val DeepNeutral = Color(0xFF141317)
 private val DeepNeutral2 = Color(0xFF1E1C22)
+
+// Deck-card surface: the sage green of the video's library cards.
+val SageSurface = Color(0xFFD6E2AE)
+val SageDeep = Color(0xFF43552B)
+
+// Skill cards (D67 Mock Tests / the video's "Choose a skill" screen).
+val SkillHoeren = Color(0xFFA9D3E4)    // Hören — blue
+val SkillSprechen = Color(0xFFF2A98F)  // Sprechen — salmon
+val SkillSchreiben = Color(0xFFBBA7E8) // Schreiben — purple
+val SkillLesen = Color(0xFFE8D98C)     // Lesen — yellow
 
 // Rating pill accents (Klarr reference colours the four buttons differently).
 private val RatingAgain = Color(0xFFFF8A80)
@@ -63,13 +75,13 @@ val KlarrShapes = Shapes(
 )
 
 private val LightScheme = lightColorScheme(
-    primary = Purple,
+    primary = SageDeep,
     onPrimary = Color.White,
-    secondary = Lavender,
-    surface = OffWhite,
+    secondary = SageSurface,
+    surface = Color(0xFFFDFCF7),
     onSurface = Ink,
-    surfaceVariant = Color(0xFFF1EEFB),
-    onSurfaceVariant = Color(0xFF5A5666),
+    surfaceVariant = Color(0xFFF0F2E4),
+    onSurfaceVariant = Color(0xFF5A5F4C),
     background = OffWhite,
     onBackground = Ink,
 )
@@ -134,11 +146,12 @@ fun KlarrBackground(darkTheme: Boolean, modifier: Modifier = Modifier, content: 
     val brush = if (darkTheme) {
         Brush.linearGradient(listOf(DeepNeutral, DeepNeutral2))
     } else {
+        // Soft cream → pale sage wash (D68).
         Brush.linearGradient(
             colors = listOf(
-                Coral.copy(alpha = 0.70f),
-                Lavender.copy(alpha = 0.62f),
-                Color(0xFFDCE9FF).copy(alpha = 0.66f),
+                Color(0xFFFBFAF3),
+                Color(0xFFF3F1E4),
+                Color(0xFFEAEEDC),
             ),
         )
     }

@@ -45,15 +45,28 @@ class DeckProgressTest {
     }
 
     @Test
-    fun genderDrillIsOnlyGeneratedForNouns() {
+    fun genderDrillLeftTheVocabDeck() {
+        // D66: the vocab deck's mode mix is Recognition + Production only.
         val withArticle = listOf(
             Entry("a1-haus-noun", "Haus", PartOfSpeech.Noun, Level.A1, article = "das"),
             Entry("a2-wichtig-adj", "wichtig", PartOfSpeech.Adjective, Level.A2),
         )
         val cards = studyCards(withArticle)
-        assertEquals(5, cards.size) // Haus: 3 modes, wichtig: 2 modes
-        assertTrue(cards.any { it.entry.id == "a1-haus-noun" && it.mode == StudyMode.GenderDrill })
-        assertTrue(cards.none { it.entry.id == "a2-wichtig-adj" && it.mode == StudyMode.GenderDrill })
+        assertEquals(4, cards.size) // Haus: 2 modes, wichtig: 2 modes
+        assertTrue(cards.none { it.mode == StudyMode.GenderDrill })
+    }
+
+    @Test
+    fun genderDrillIsOnlyGeneratedForNouns() {
+        // D67: the Quizzes deck generates the old D8 drill, nouns only.
+        val withArticle = listOf(
+            Entry("a1-haus-noun", "Haus", PartOfSpeech.Noun, Level.A1, article = "das"),
+            Entry("a2-wichtig-adj", "wichtig", PartOfSpeech.Adjective, Level.A2),
+        )
+        val cards = genderDrillCards(withArticle)
+        assertEquals(1, cards.size)
+        assertTrue(cards.all { it.mode == StudyMode.GenderDrill && it.entry.id == "a1-haus-noun" })
+        assertTrue(cards.none { it.entry.id == "a2-wichtig-adj" })
     }
 
     @Test
