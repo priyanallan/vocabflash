@@ -94,7 +94,9 @@ private fun EditorialHeadline(first: String, accent: String) {
     )
 }
 
-/** One numbered library card: icon chip, title, subtitle, count + arrow (D68). */
+/** One numbered library card: icon chip, title, subtitle, count + arrow (D68).
+ *  Each deck carries its own pastel from the skill palette (D73): vocab sage, grammar
+ *  yellow, quizzes blue — the same colours the video assigns across the app. */
 @Composable
 private fun LibraryCard(
     number: String,
@@ -103,11 +105,12 @@ private fun LibraryCard(
     subtitle: String,
     count: String,
     badge: (@Composable () -> Unit)? = null,
+    color: Color = SageSurface,
     onClick: () -> Unit,
 ) {
     Surface(
         shape = RoundedCornerShape(22.dp),
-        color = SageSurface,
+        color = color,
         contentColor = Ink,
         modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
     ) {
@@ -245,6 +248,7 @@ fun LibraryScreen(
             title = "Grammar",
             subtitle = "Clear rules, patterns, and examples",
             count = "$grammarCount cheat sheets",
+            color = SkillLesen,
             onClick = onOpenGrammar,
         )
         LibraryCard(
@@ -253,6 +257,7 @@ fun LibraryScreen(
             title = "Quizzes",
             subtitle = "Train all four language skills",
             count = "Der Die Das + Mock Tests (4 skills)",
+            color = SkillHoeren,
             onClick = onOpenQuizzes,
         )
 
@@ -567,6 +572,7 @@ fun QuizzesScreen(
             title = "Mock Tests",
             subtitle = "Telc & Goethe practice papers",
             count = "4 skills · Sprechen, Schreiben, Hören, Lesen",
+            color = SkillSchreiben,
             onClick = onOpenMockTests,
         )
     }

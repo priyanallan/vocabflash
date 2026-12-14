@@ -276,6 +276,16 @@ topic metadata (`dataset.json` entries have no `topic` field), so the video's to
 
 **D72. Handsfree is vocab-only for v1.** Grammar and Quizzes screens keep manual control.
 
+**D73. Handsfree pacing — the two repetitions are separate utterances with a 1s gap**, not one
+"word. word." utterance: clearer pause, and the cancellation window between repeats is precise.
+
+**D74. Library cards carry the skill palette.** Home: B1 vocab = sage green, Grammar = yellow,
+Quizzes = blue; on the Quizzes screen: Der Die Das = sage, Mock Tests = purple. Matches the
+video's colour language across the app; ink text stays readable on every pastel.
+
+**D75. On der/die/das cards the 🔊 button appears only after the answer is chosen** — hearing the
+noun with its article would give the answer away. Flip cards keep audio on both sides.
+
 **D15. Onboarding — single screen: level picker + "study all my levels" toggle.**
 Level selection only filters which Entries become Cards; freely changeable. Placement quiz deferred.
 

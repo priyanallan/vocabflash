@@ -283,9 +283,14 @@ fun StudyScreen(
         if (!handsfreeRunning || isQuiz) return@LaunchedEffect
         suspend fun speakTwice(text: String, language: SpeechLanguage) {
             if (text.isBlank()) return
-            suspendCancellableCoroutine { cont ->
-                speech.speak("$text. $text", language) { cont.resume(Unit) }
-                cont.invokeOnCancellation { speech.stop() }
+            // Two separate utterances with a 1s gap between repetitions (D69) — clearer than
+            // packing "text. text." into one utterance, and cancellable between the two.
+            repeat(2) { attempt ->
+                if (attempt > 0) delay(1_000)
+                suspendCancellableCoroutine { cont ->
+                    speech.speak(text, language) { cont.resume(Unit) }
+                    cont.invokeOnCancellation { speech.stop() }
+                }
             }
         }
         delay(400)
@@ -506,30 +511,34 @@ fun StudyScreen(
 
             // 🔊 sits on the card's right edge, OUTSIDE the rotated layer so it never mirrors.
             // Front: reads what you see in its own language; back: reads the German word.
+            // On quiz cards (der/die/das) the audio only appears AFTER the answer is chosen —
+            // hearing "die Gewohnheit" would give the article away (D67).
             val speakable = if (answerVisible) backText(entry, direction) else frontText(entry, direction)
             val speakLang = when {
                 isQuiz -> SpeechLanguage.German
                 answerVisible -> if (direction == Direction.DeToEn) SpeechLanguage.English else SpeechLanguage.German
                 else -> if (direction == Direction.DeToEn) SpeechLanguage.German else SpeechLanguage.English
             }
-            Surface(
-                shape = CircleShape,
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.92f),
-                contentColor = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier
-                    .align(Alignment.CenterEnd)
-                    .padding(end = 8.dp)
-                    .sizeIn(minWidth = 44.dp, minHeight = 44.dp)
-                    .clickable {
-                        cancelHandsfree()
-                        speech.speak(speakable, speakLang)
-                    },
-            ) {
-                Text(
-                    "\uD83D\uDD0A",
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(horizontal = 10.dp),
-                )
+            if (!isQuiz || chosen != null) {
+                Surface(
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.92f),
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier
+                        .align(Alignment.CenterEnd)
+                        .padding(end = 8.dp)
+                        .sizeIn(minWidth = 44.dp, minHeight = 44.dp)
+                        .clickable {
+                            cancelHandsfree()
+                            speech.speak(speakable, speakLang)
+                        },
+                ) {
+                    Text(
+                        "\uD83D\uDD0A",
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.padding(horizontal = 10.dp),
+                    )
+                }
             }
 
             // Word Details (D51) on the answer side, overlaid bottom-right, outside the rotated
