@@ -101,8 +101,29 @@ export JAVA_HOME=~/.local/share/jdks/jdk-21.0.12.1+1   # adjust to your JDK
 
 APK output: `composeApp/build/outputs/apk/debug/composeApp-debug.apk`
 
-iOS: open the project in Xcode (iOS target is built on macOS) and call `MainViewController()` from
-a SwiftUI host.
+iOS (macOS + Xcode only):
+
+```bash
+./gradlew runIos                        # build + launch on the default simulator
+./gradlew runIos -Pdevice="iPhone 17"   # or pick any installed simulator
+./run-ios.sh "iPhone 17"                # same thing without Gradle
+```
+
+An XCUITest smoke test drives a real tap through the Compose UI:
+
+```bash
+xcodebuild test -project iosApp/iosApp.xcodeproj -scheme iosApp \
+  -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
+```
+
+Note: `Info.plist` keeps `UIApplicationSupportsIndirectInputEvents` **false** on purpose. With
+`true`, mouse/trackpad clicks in the Simulator are delivered as indirect pointer events, which Compose
+does not handle, and the UI looks frozen even though it responds to real touches.
+
+Or open `iosApp/iosApp.xcodeproj` in Xcode, select the `iosApp` scheme and hit ⌘R. The Xcode target
+runs `:composeApp:embedAndSignAppleFrameworkForXcode` as a build phase, so the Kotlin framework is
+rebuilt automatically. `iosApp/iosApp/ContentView.swift` is the SwiftUI host that calls
+`MainViewController()`.
 
 ## Roadmap
 

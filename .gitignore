@@ -40,3 +40,8 @@ tools/dataset-builder/data/
 *.keystore
 keystore.properties
 .env
+
+# iOS / Xcode
+iosApp/build/
+**/xcuserdata/
+*.xcuserstate
