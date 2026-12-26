@@ -34,6 +34,11 @@ enum class StudyMode(val label: String) {
     Recognition("German → English"),
     Production("English → German"),
     GenderDrill("Article drill"),
+    // Deklination drills (D76) — exercise-based Cards; scheduling is keyed on the
+    // exercise id + one of these modes through the same ProgressRepository.
+    AdjectiveEnding("Adjective ending drill"),
+    NounCase("Noun case drill"),
+    PrepositionDrill("Preposition drill"),
 }
 
 /** The learner's self-assessment after a Review. Values match the FSRS grade scale. */

@@ -25,9 +25,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.priyanallan.vocabflash.data.SampleEntries
+import com.priyanallan.vocabflash.data.DeklinationFileDto
+import com.priyanallan.vocabflash.data.cardsFor
+import com.priyanallan.vocabflash.data.loadBundledDeklination
 import com.priyanallan.vocabflash.data.loadBundledDataset
 import com.priyanallan.vocabflash.data.loadBundledGrammar
 import com.priyanallan.vocabflash.domain.DEFAULT_QUIZ_QUESTIONS
+import com.priyanallan.vocabflash.domain.DeklinationSubDeck
 import com.priyanallan.vocabflash.domain.Entry
 import com.priyanallan.vocabflash.domain.GrammarContent
 import com.priyanallan.vocabflash.domain.GrammarConcept
@@ -44,6 +48,8 @@ import com.priyanallan.vocabflash.db.ProgressRepository
 import com.priyanallan.vocabflash.theme.KlarrBackground
 import com.priyanallan.vocabflash.theme.KlarrTheme
 import com.priyanallan.vocabflash.ui.AttributionsScreen
+import com.priyanallan.vocabflash.ui.DeklinationScreen
+import com.priyanallan.vocabflash.ui.DeklinationStudyScreen
 import com.priyanallan.vocabflash.ui.LibraryScreen
 import com.priyanallan.vocabflash.ui.GrammarConceptScreen
 import com.priyanallan.vocabflash.ui.GrammarGridScreen
@@ -61,6 +67,12 @@ sealed interface Screen {
     data object Review : Screen
     data object ReviewStudy : Screen
     data object Quizzes : Screen
+
+    /** Deklination home: the three grammar-drill sub-decks (D76). */
+    data object Deklination : Screen
+
+    /** Deklination: run one sub-deck, exercise by exercise (D76). */
+    data class DeclStudy(val subDeck: DeklinationSubDeck) : Screen
     data class QuizStudy(val title: String, val cards: List<StudyCard>) : Screen
     data object Progress : Screen
     data object Settings : Screen
@@ -81,11 +93,14 @@ fun App(repository: ProgressRepository? = null) {
     val entries by produceState(initialValue = SampleEntries) { value = loadBundledDataset() }
     // Grammar Deck content (D58–D60); empty content renders an "unavailable" state.
     val grammar by produceState(initialValue = GrammarContent()) { value = loadBundledGrammar() }
+    // Deklination exercises (D76/D84): curated B1 sentences, validated at build time.
+    val deklination by produceState(initialValue = DeklinationFileDto()) { value = loadBundledDeklination() }
     KlarrTheme(darkTheme = darkTheme) {
         KlarrBackground(darkTheme = darkTheme) {
             AppRoot(
                 entries = entries,
                 grammar = grammar,
+                deklination = deklination,
                 darkTheme = darkTheme,
                 repository = repository,
                 onToggleTheme = { darkTheme = !darkTheme },
@@ -98,6 +113,7 @@ fun App(repository: ProgressRepository? = null) {
 private fun AppRoot(
     entries: List<Entry>,
     grammar: GrammarContent,
+    deklination: DeklinationFileDto,
     darkTheme: Boolean,
     repository: ProgressRepository?,
     onToggleTheme: () -> Unit,
@@ -112,9 +128,21 @@ private fun AppRoot(
     }
     // Used by Word Details to open a related word without disturbing the study queue (D51/Q4).
     val entryByLemma = remember(entries) { entries.associateBy { it.lemma.lowercase() } }
+    // Deklination sub-deck cards (D76), loaded once from the bundled file.
+    val deklinationCards = remember(deklination) {
+        DeklinationSubDeck.entries.associateWith { subDeck -> deklination.cardsFor(subDeck) }
+    }
     // Max available questions per quiz deck, for the Settings over-limit warning (D80).
-    val quizMax = remember(visibleEntries) {
-        mapOf(StudyMode.GenderDrill.quizLimitKey()!! to genderDrillCount(visibleEntries))
+    val quizMax = remember(visibleEntries, deklinationCards) {
+        mapOf(
+            StudyMode.GenderDrill.quizLimitKey()!! to genderDrillCount(visibleEntries),
+            DeklinationSubDeck.AdjectiveEndings.quizLimitKey() to
+                deklinationCards[DeklinationSubDeck.AdjectiveEndings].orEmpty().size,
+            DeklinationSubDeck.NounCases.quizLimitKey() to
+                deklinationCards[DeklinationSubDeck.NounCases].orEmpty().size,
+            DeklinationSubDeck.Prepositions.quizLimitKey() to
+                deklinationCards[DeklinationSubDeck.Prepositions].orEmpty().size,
+        )
     }
 
     // Back target: a grammar detail goes back to the grammar grid; the Quizzes stack
@@ -123,6 +151,8 @@ private fun AppRoot(
     val backTarget: Screen = when (val s = current) {
         is Screen.GrammarDetail -> Screen.Grammar
         is Screen.QuizStudy -> Screen.Quizzes
+        is Screen.DeclStudy -> Screen.Deklination
+        is Screen.Deklination -> Screen.Quizzes
         is Screen.Quizzes -> Screen.Decks
         else -> Screen.Decks
     }
@@ -197,6 +227,19 @@ private fun AppRoot(
                                 .take(limit.coerceAtMost(genderDrillCount(visibleEntries))),
                         )
                     },
+                    onOpenDeklination = { screen = Screen.Deklination },
+                )
+                is Screen.Deklination -> DeklinationScreen(
+                    cards = deklinationCards,
+                    repository = repository,
+                    onOpenSubDeck = { screen = Screen.DeclStudy(it) },
+                )
+                is Screen.DeclStudy -> DeklinationStudyScreen(
+                    subDeck = s.subDeck,
+                    cards = deklinationCards[s.subDeck].orEmpty(),
+                    repository = repository,
+                    lookupEntry = { word -> entryByLemma[word.lowercase()] },
+                    onDone = { screen = Screen.Deklination },
                 )
                 is Screen.QuizStudy -> StudyScreen(
                     cards = s.cards,
@@ -271,6 +314,8 @@ private fun titleFor(screen: Screen): String = when (screen) {
     is Screen.Review -> "Review"
     is Screen.ReviewStudy -> "Review"
     is Screen.Quizzes -> "Quizzes"
+    is Screen.Deklination -> "Deklination"
+    is Screen.DeclStudy -> "Deklination"
     is Screen.QuizStudy -> screen.title
     is Screen.Progress -> "My Progress"
     is Screen.Settings -> "Settings"

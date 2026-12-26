@@ -30,16 +30,25 @@ const val SETTING_REVIEWS_PER_DAY: String = "reviews_per_day"
 
 /** Per-quiz-deck question-limit setting keys (D80). */
 const val SETTING_QUIZ_LIMIT_GENDER: String = "quiz_limit_gender"
+const val SETTING_QUIZ_LIMIT_ADJECTIVE: String = "quiz_limit_adjective"
+const val SETTING_QUIZ_LIMIT_NOUN_CASE: String = "quiz_limit_noun_case"
+const val SETTING_QUIZ_LIMIT_PREPOSITION: String = "quiz_limit_preposition"
 
 /** Setting key holding the question limit for a quiz [StudyMode], or null for vocab modes. */
 fun StudyMode.quizLimitKey(): String? = when (this) {
     StudyMode.GenderDrill -> SETTING_QUIZ_LIMIT_GENDER
+    StudyMode.AdjectiveEnding -> SETTING_QUIZ_LIMIT_ADJECTIVE
+    StudyMode.NounCase -> SETTING_QUIZ_LIMIT_NOUN_CASE
+    StudyMode.PrepositionDrill -> SETTING_QUIZ_LIMIT_PREPOSITION
     StudyMode.Recognition, StudyMode.Production -> null
 }
 
 /** The quiz-deck modes whose results feed the quiz scores card in My Progress (D80). */
 val QuizStudyModes: List<StudyMode> = listOf(
     StudyMode.GenderDrill,
+    StudyMode.AdjectiveEnding,
+    StudyMode.NounCase,
+    StudyMode.PrepositionDrill,
 )
 
 /**

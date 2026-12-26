@@ -194,4 +194,7 @@ fun StudyMode.shortLabel(): String = when (this) {
     StudyMode.Recognition -> "Vocabulary · DE → EN"
     StudyMode.Production -> "Vocabulary · EN → DE"
     StudyMode.GenderDrill -> "Der Die Das"
+    StudyMode.AdjectiveEnding -> "Adjective endings"
+    StudyMode.NounCase -> "Nouns in cases"
+    StudyMode.PrepositionDrill -> "Prepositions"
 }

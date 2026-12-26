@@ -342,6 +342,19 @@ no `mocktests.json`, no Wortig `dataset.json`, no Wortig attribution text (which
 (german-cefr-wordlist MIT, Kaikki/Wiktionary CC BY-SA, Tatoeba CC BY 2.0 FR, OdeNet CC BY-SA,
 UD CC BY-SA, Poppins OFL). Flag-file constants renamed from the Wortig branding to VocabFlash.
 
+### Round 17 — Deklination deck joins the public app
+
+**D84. The Deklination deck is ported too (revises D82).** The deck is licence-clean: every exercise
+in `deklination.json` is original curated B1 content (`source: "curated"`, 96 adjective-ending + 120
+noun-case + 183 preposition drills), the card format/ending rule tables are non-copyrightable facts
+following the free layout of `arturians/german-exercises` (format only — no code), and inflected
+forms were validated at build time against Kaikki/Wiktextract (CC BY-SA). Ported: `Declension.kt`,
+`DeklinationDto.kt` + `loadBundledDeklination`, `DeklinationScreens.kt`, the Quizzes screen's second
+card, the Deklination attribution entry, and the three new StudyModes (`AdjectiveEnding`,
+`NounCase`, `PrepositionDrill`) — which never enter the vocab deck (`ActiveStudyModes` is unchanged;
+D66 holds) and each carry their own quiz-limit Settings row with the over-limit warning. Mock Tests
+stay excluded (D76).
+
 **D15. Onboarding — single screen: level picker + "study all my levels" toggle.**
 Level selection only filters which Entries become Cards; freely changeable. Placement quiz deferred.
 

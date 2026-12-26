@@ -33,6 +33,17 @@ suspend fun loadBundledDataset(): List<Entry> = runCatching {
     }
 }.getOrElse { SampleEntries }
 
+private const val DEKLINATION_PATH = "files/deklination.json"
+
+/**
+ * Loads the bundled Deklination exercises (D76); empty content renders honest empty states.
+ */
+@OptIn(ExperimentalResourceApi::class)
+suspend fun loadBundledDeklination(): DeklinationFileDto = runCatching {
+    val text = Res.readBytes(DEKLINATION_PATH).decodeToString()
+    withContext(Dispatchers.Default) { json.decodeFromString<DeklinationFileDto>(text) }
+}.getOrElse { DeklinationFileDto() }
+
 internal fun DatasetEntryDto.toDomain(): Entry? {
     val levelValue = Level.entries.firstOrNull { it.code.equals(level, ignoreCase = true) }
         ?: return null

@@ -50,6 +50,9 @@ import com.priyanallan.vocabflash.domain.DEFAULT_QUIZ_QUESTIONS
 import com.priyanallan.vocabflash.domain.DEFAULT_REVIEWS_PER_DAY
 import com.priyanallan.vocabflash.domain.Level
 import com.priyanallan.vocabflash.domain.SETTING_QUIZ_LIMIT_GENDER
+import com.priyanallan.vocabflash.domain.SETTING_QUIZ_LIMIT_ADJECTIVE
+import com.priyanallan.vocabflash.domain.SETTING_QUIZ_LIMIT_NOUN_CASE
+import com.priyanallan.vocabflash.domain.SETTING_QUIZ_LIMIT_PREPOSITION
 import com.priyanallan.vocabflash.domain.QueueInfo
 import com.priyanallan.vocabflash.domain.StudyCard
 import com.priyanallan.vocabflash.domain.SupportedLevels
@@ -259,7 +262,7 @@ fun LibraryScreen(
             icon = { Text("?", style = MaterialTheme.typography.titleMedium, color = Ink) },
             title = "Quizzes",
             subtitle = "Der Die Das and declension drills",
-            count = "Der Die Das article quiz",
+            count = "Article + declension quizzes",
             onClick = onOpenQuizzes,
         )
 
@@ -285,6 +288,9 @@ fun SettingsScreen(
     var reviewsPerDay by remember { mutableStateOf(repository?.maxReviewsPerDay() ?: DEFAULT_REVIEWS_PER_DAY) }
     val quizRows = listOf(
         SETTING_QUIZ_LIMIT_GENDER to "Der Die Das",
+        SETTING_QUIZ_LIMIT_ADJECTIVE to "Adjective endings",
+        SETTING_QUIZ_LIMIT_NOUN_CASE to "Nouns in cases",
+        SETTING_QUIZ_LIMIT_PREPOSITION to "Prepositions",
     )
     var quizLimits by remember(repository) {
         mutableStateOf(quizRows.associate { (key, _) ->
@@ -514,6 +520,19 @@ fun AttributionsScreen() {
             links = listOf("universaldependencies.org/treebanks/de_gsd"),
         )
         Attribution(
+            title = "Deklination deck",
+            detail = "Adjective-ending, noun-case and preposition drills. Card format and the " +
+                "weak/mixed/strong ending rule tables follow the free card layout of the " +
+                "german-exercises project (format and rule facts only — no code). All B1 " +
+                "sentences are original curated content written in-house; inflected forms " +
+                "were validated at build time against Kaikki/Wiktextract declension tables " +
+                "(CC BY-SA 3.0).",
+            links = listOf(
+                "github.com/arturians/german-exercises",
+                "kaikki.org/dictionary/German",
+            ),
+        )
+        Attribution(
             title = "Grammar references",
             detail = "Grammar concepts are written originally; topic coverage and factual checks " +
                 "used Wikibooks German and Wikipedia's German declension articles (CC BY-SA). " +
@@ -599,12 +618,13 @@ fun ReviewDeckScreen(
     }
 }
 
-/** Quizzes home (D67/D80): the article quiz with its per-session question limit. */
+/** Quizzes home (D67/D80/D84): Der Die Das and Deklination, as the video's library cards. */
 @Composable
 fun QuizzesScreen(
     entries: List<Entry>,
     repository: ProgressRepository?,
     onOpenDerDieDas: () -> Unit,
+    onOpenDeklination: () -> Unit,
 ) {
     val nounCount = remember(entries) { genderDrillCount(entries) }
     val genderLimit = remember(repository) {
@@ -622,6 +642,15 @@ fun QuizzesScreen(
             subtitle = "Every noun, one article. Pick the right one.",
             count = "$nounCount nouns · ${genderLimit.coerceAtMost(nounCount)} per quiz",
             onClick = onOpenDerDieDas,
+        )
+        LibraryCard(
+            color = Coral,
+            number = "02",
+            icon = { Text("§", style = MaterialTheme.typography.titleSmall, color = Ink) },
+            title = "Deklination",
+            subtitle = "Adjective endings, cases, prepositions",
+            count = "3 drills · weak, mixed, strong",
+            onClick = onOpenDeklination,
         )
     }
 }

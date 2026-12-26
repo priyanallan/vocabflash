@@ -1,0 +1,4696 @@
+{
+ "schemaVersion": 1,
+ "contentVersion": "2026.12.2-curated-b1",
+ "adjectiveEndings": [
+  {
+   "id": "decl-adj-curated-1",
+   "sentence": "Der hilfsbereit__ Handwerker repariert heute unser Bad.",
+   "answer": "-e",
+   "declension": "weak",
+   "case": "nominative",
+   "gender": "masculine",
+   "adjective": "hilfsbereit",
+   "noun": "Handwerker",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-2",
+   "sentence": "Der erfolgreich__ Kandidat stellt sich heute vor.",
+   "answer": "-e",
+   "declension": "weak",
+   "case": "nominative",
+   "gender": "masculine",
+   "adjective": "erfolgreich",
+   "noun": "Kandidat",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-3",
+   "sentence": "Die langfristig__ Entscheidung der Regierung überrascht viele Bürger.",
+   "answer": "-e",
+   "declension": "weak",
+   "case": "nominative",
+   "gender": "feminine",
+   "adjective": "langfristig",
+   "noun": "Entscheidung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-4",
+   "sentence": "Die offen__ Diskussion über den Konflikt hilft beiden Seiten.",
+   "answer": "-e",
+   "declension": "weak",
+   "case": "nominative",
+   "gender": "feminine",
+   "adjective": "offen",
+   "noun": "Diskussion",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-5",
+   "sentence": "Das eindeutig__ Urteil des Gerichts überrascht die Anwälte.",
+   "answer": "-e",
+   "declension": "weak",
+   "case": "nominative",
+   "gender": "neuter",
+   "adjective": "eindeutig",
+   "noun": "Urteil",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-6",
+   "sentence": "Das feucht__ Klima im Norden ist schwer zu ertragen.",
+   "answer": "-e",
+   "declension": "weak",
+   "case": "nominative",
+   "gender": "neuter",
+   "adjective": "feucht",
+   "noun": "Klima",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-7",
+   "sentence": "Die aufmerksam__ Zuschauer applaudieren am Ende des Spiels.",
+   "answer": "-en",
+   "declension": "weak",
+   "case": "nominative",
+   "gender": "plural",
+   "adjective": "aufmerksam",
+   "noun": "Zuschauer",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-8",
+   "sentence": "Die häufig__ Konflikte belasten die Zusammenarbeit.",
+   "answer": "-en",
+   "declension": "weak",
+   "case": "nominative",
+   "gender": "plural",
+   "adjective": "häufig",
+   "noun": "Konflikt",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-9",
+   "sentence": "Ich prüfe den langfristig__ Mietvertrag vor der Unterschrift.",
+   "answer": "-en",
+   "declension": "weak",
+   "case": "accusative",
+   "gender": "masculine",
+   "adjective": "langfristig",
+   "noun": "Mietvertrag",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-10",
+   "sentence": "Wir wählen den erfolgreich__ Kandidaten für das Projekt.",
+   "answer": "-en",
+   "declension": "weak",
+   "case": "accusative",
+   "gender": "masculine",
+   "adjective": "erfolgreich",
+   "noun": "Kandidat",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-11",
+   "sentence": "Die Firma plant die langfristig__ Zusammenarbeit mit dem Institut.",
+   "answer": "-e",
+   "declension": "weak",
+   "case": "accusative",
+   "gender": "feminine",
+   "adjective": "langfristig",
+   "noun": "Zusammenarbeit",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-12",
+   "sentence": "Wir besprechen die offen__ Reklamation des Kunden.",
+   "answer": "-e",
+   "declension": "weak",
+   "case": "accusative",
+   "gender": "feminine",
+   "adjective": "offen",
+   "noun": "Reklamation",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-13",
+   "sentence": "Ich habe das merkwürdig__ Gefühl, dass er uns nicht alles erzählt.",
+   "answer": "-e",
+   "declension": "weak",
+   "case": "accusative",
+   "gender": "neuter",
+   "adjective": "merkwürdig",
+   "noun": "Gefühl",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-14",
+   "sentence": "Das Gesetz schützt das individuell__ Recht auf Privatsphäre.",
+   "answer": "-e",
+   "declension": "weak",
+   "case": "accusative",
+   "gender": "neuter",
+   "adjective": "individuell",
+   "noun": "Recht",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-15",
+   "sentence": "Der Chef bezahlt die zusätzlich__ Überstunden nicht.",
+   "answer": "-en",
+   "declension": "weak",
+   "case": "accusative",
+   "gender": "plural",
+   "adjective": "zusätzlich",
+   "noun": "Überstunde",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-16",
+   "sentence": "Wir analysieren die häufig__ Widersprüche in seinen Aussagen.",
+   "answer": "-en",
+   "declension": "weak",
+   "case": "accusative",
+   "gender": "plural",
+   "adjective": "häufig",
+   "noun": "Widerspruch",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-17",
+   "sentence": "Mit dem langfristig__ Mietvertrag hat sie mehr Sicherheit.",
+   "answer": "-en",
+   "declension": "weak",
+   "case": "dative",
+   "gender": "masculine",
+   "adjective": "langfristig",
+   "noun": "Mietvertrag",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-18",
+   "sentence": "Ich helfe dem neugierig__ Kandidaten bei der Vorbereitung.",
+   "answer": "-en",
+   "declension": "weak",
+   "case": "dative",
+   "gender": "masculine",
+   "adjective": "neugierig",
+   "noun": "Kandidat",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-19",
+   "sentence": "Die Touristen danken der hilfsbereit__ Bürgerin für die Auskunft.",
+   "answer": "-en",
+   "declension": "weak",
+   "case": "dative",
+   "gender": "feminine",
+   "adjective": "hilfsbereit",
+   "noun": "Bürgerin",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-20",
+   "sentence": "Dank der gründlich__ Forschung können wir das Problem lösen.",
+   "answer": "-en",
+   "declension": "weak",
+   "case": "dative",
+   "gender": "feminine",
+   "adjective": "gründlich",
+   "noun": "Forschung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-21",
+   "sentence": "Die Anwälte sind mit dem eindeutig__ Urteil des Gerichts zufrieden.",
+   "answer": "-en",
+   "declension": "weak",
+   "case": "dative",
+   "gender": "neuter",
+   "adjective": "eindeutig",
+   "noun": "Urteil",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-22",
+   "sentence": "Die Firma spricht mit dem intern__ Personal über die Änderung.",
+   "answer": "-en",
+   "declension": "weak",
+   "case": "dative",
+   "gender": "neuter",
+   "adjective": "intern",
+   "noun": "Personal",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-23",
+   "sentence": "Wir sprechen mit den neugierig__ Zuschauern über das Spiel.",
+   "answer": "-en",
+   "declension": "weak",
+   "case": "dative",
+   "gender": "plural",
+   "adjective": "neugierig",
+   "noun": "Zuschauer",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-24",
+   "sentence": "Der Lehrer hilft den geduldig__ Kandidaten bei der Vorbereitung.",
+   "answer": "-en",
+   "declension": "weak",
+   "case": "dative",
+   "gender": "plural",
+   "adjective": "geduldig",
+   "noun": "Kandidat",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-25",
+   "sentence": "Die Regeln des langfristig__ Mietvertrages sind klar.",
+   "answer": "-en",
+   "declension": "weak",
+   "case": "genitive",
+   "gender": "masculine",
+   "adjective": "langfristig",
+   "noun": "Mietvertrag",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-26",
+   "sentence": "Die Erfolge des erfolgreich__ Kandidaten sind bekannt.",
+   "answer": "-en",
+   "declension": "weak",
+   "case": "genitive",
+   "gender": "masculine",
+   "adjective": "erfolgreich",
+   "noun": "Kandidat",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-27",
+   "sentence": "Die Qualität der langfristig__ Zusammenarbeit ist sehr gut.",
+   "answer": "-en",
+   "declension": "weak",
+   "case": "genitive",
+   "gender": "feminine",
+   "adjective": "langfristig",
+   "noun": "Zusammenarbeit",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-28",
+   "sentence": "Die Ergebnisse der gründlich__ Forschung sind überzeugend.",
+   "answer": "-en",
+   "declension": "weak",
+   "case": "genitive",
+   "gender": "feminine",
+   "adjective": "gründlich",
+   "noun": "Forschung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-29",
+   "sentence": "Der Inhalt des offiziell__ Gesetzes ist schwer zu verstehen.",
+   "answer": "-en",
+   "declension": "weak",
+   "case": "genitive",
+   "gender": "neuter",
+   "adjective": "offiziell",
+   "noun": "Gesetz",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-30",
+   "sentence": "Die Auswirkungen des feucht__ Klimas auf die Ernte sind groß.",
+   "answer": "-en",
+   "declension": "weak",
+   "case": "genitive",
+   "gender": "neuter",
+   "adjective": "feucht",
+   "noun": "Klima",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-31",
+   "sentence": "Die Namen der erfolgreich__ Kandidaten stehen auf der Liste.",
+   "answer": "-en",
+   "declension": "weak",
+   "case": "genitive",
+   "gender": "plural",
+   "adjective": "erfolgreich",
+   "noun": "Kandidat",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-32",
+   "sentence": "Die Kosten der täglich__ Überstunden sind hoch.",
+   "answer": "-en",
+   "declension": "weak",
+   "case": "genitive",
+   "gender": "plural",
+   "adjective": "täglich",
+   "noun": "Überstunde",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-33",
+   "sentence": "Ein hilfsbereit__ Handwerker hat uns sofort geholfen.",
+   "answer": "-er",
+   "declension": "mixed",
+   "case": "nominative",
+   "gender": "masculine",
+   "adjective": "hilfsbereit",
+   "noun": "Handwerker",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-34",
+   "sentence": "Ein aufmerksam__ Zuschauer hat den Fehler bemerkt.",
+   "answer": "-er",
+   "declension": "mixed",
+   "case": "nominative",
+   "gender": "masculine",
+   "adjective": "aufmerksam",
+   "noun": "Zuschauer",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-35",
+   "sentence": "Eine langfristig__ Entscheidung braucht Zeit.",
+   "answer": "-e",
+   "declension": "mixed",
+   "case": "nominative",
+   "gender": "feminine",
+   "adjective": "langfristig",
+   "noun": "Entscheidung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-36",
+   "sentence": "Eine offen__ Diskussion ist besser als ein Streit.",
+   "answer": "-e",
+   "declension": "mixed",
+   "case": "nominative",
+   "gender": "feminine",
+   "adjective": "offen",
+   "noun": "Diskussion",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-37",
+   "sentence": "Ein eindeutig__ Urteil ist für den Frieden wichtig.",
+   "answer": "-es",
+   "declension": "mixed",
+   "case": "nominative",
+   "gender": "neuter",
+   "adjective": "eindeutig",
+   "noun": "Urteil",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-38",
+   "sentence": "Ein feucht__ Klima ist für die Ernte schwierig.",
+   "answer": "-es",
+   "declension": "mixed",
+   "case": "nominative",
+   "gender": "neuter",
+   "adjective": "feucht",
+   "noun": "Klima",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-39",
+   "sentence": "Unsere aufmerksam__ Zuschauer bemerken jeden Fehler.",
+   "answer": "-en",
+   "declension": "mixed",
+   "case": "nominative",
+   "gender": "plural",
+   "adjective": "aufmerksam",
+   "noun": "Zuschauer",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-40",
+   "sentence": "Meine neugierig__ Kandidaten stellen viele Fragen.",
+   "answer": "-en",
+   "declension": "mixed",
+   "case": "nominative",
+   "gender": "plural",
+   "adjective": "neugierig",
+   "noun": "Kandidat",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-41",
+   "sentence": "Ich brauche einen langfristig__ Mietvertrag für die Wohnung.",
+   "answer": "-en",
+   "declension": "mixed",
+   "case": "accusative",
+   "gender": "masculine",
+   "adjective": "langfristig",
+   "noun": "Mietvertrag",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-42",
+   "sentence": "Der Moderator wählt einen aufmerksam__ Zuschauer aus.",
+   "answer": "-en",
+   "declension": "mixed",
+   "case": "accusative",
+   "gender": "masculine",
+   "adjective": "aufmerksam",
+   "noun": "Zuschauer",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-43",
+   "sentence": "Ich habe eine langfristig__ Entscheidung getroffen.",
+   "answer": "-e",
+   "declension": "mixed",
+   "case": "accusative",
+   "gender": "feminine",
+   "adjective": "langfristig",
+   "noun": "Entscheidung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-44",
+   "sentence": "Wir brauchen eine gründlich__ Recherche für den Bericht.",
+   "answer": "-e",
+   "declension": "mixed",
+   "case": "accusative",
+   "gender": "feminine",
+   "adjective": "gründlich",
+   "noun": "Recherche",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-45",
+   "sentence": "Ich habe ein merkwürdig__ Gefühl bei dieser Nachricht.",
+   "answer": "-es",
+   "declension": "mixed",
+   "case": "accusative",
+   "gender": "neuter",
+   "adjective": "merkwürdig",
+   "noun": "Gefühl",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-46",
+   "sentence": "Der Kunde möchte ein langfristig__ Abonnement abschließen.",
+   "answer": "-es",
+   "declension": "mixed",
+   "case": "accusative",
+   "gender": "neuter",
+   "adjective": "langfristig",
+   "noun": "Abonnement",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-47",
+   "sentence": "Der Trainer lobt seine fleißig__ Kandidaten.",
+   "answer": "-en",
+   "declension": "mixed",
+   "case": "accusative",
+   "gender": "plural",
+   "adjective": "fleißig",
+   "noun": "Kandidat",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-48",
+   "sentence": "Die Firma bezahlt meine zusätzlich__ Überstunden.",
+   "answer": "-en",
+   "declension": "mixed",
+   "case": "accusative",
+   "gender": "plural",
+   "adjective": "zusätzlich",
+   "noun": "Überstunde",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-49",
+   "sentence": "Mit einem langfristig__ Mietvertrag fühlt man sich sicherer.",
+   "answer": "-en",
+   "declension": "mixed",
+   "case": "dative",
+   "gender": "masculine",
+   "adjective": "langfristig",
+   "noun": "Mietvertrag",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-50",
+   "sentence": "Ich habe mit einem hilfsbereit__ Handwerker gesprochen.",
+   "answer": "-en",
+   "declension": "mixed",
+   "case": "dative",
+   "gender": "masculine",
+   "adjective": "hilfsbereit",
+   "noun": "Handwerker",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-51",
+   "sentence": "Mit einer gründlich__ Recherche kann man das Problem lösen.",
+   "answer": "-en",
+   "declension": "mixed",
+   "case": "dative",
+   "gender": "feminine",
+   "adjective": "gründlich",
+   "noun": "Recherche",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-52",
+   "sentence": "Ich habe mit einer hilfsbereit__ Bürgerin gesprochen.",
+   "answer": "-en",
+   "declension": "mixed",
+   "case": "dative",
+   "gender": "feminine",
+   "adjective": "hilfsbereit",
+   "noun": "Bürgerin",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-53",
+   "sentence": "Mit einem eindeutig__ Urteil wäre das Verfahren schneller beendet.",
+   "answer": "-en",
+   "declension": "mixed",
+   "case": "dative",
+   "gender": "neuter",
+   "adjective": "eindeutig",
+   "noun": "Urteil",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-54",
+   "sentence": "Der Verlag wirbt mit einem langfristig__ Abonnement.",
+   "answer": "-en",
+   "declension": "mixed",
+   "case": "dative",
+   "gender": "neuter",
+   "adjective": "langfristig",
+   "noun": "Abonnement",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-55",
+   "sentence": "Mit meinen fleißig__ Kandidaten kann ich gut arbeiten.",
+   "answer": "-en",
+   "declension": "mixed",
+   "case": "dative",
+   "gender": "plural",
+   "adjective": "fleißig",
+   "noun": "Kandidat",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-56",
+   "sentence": "Der Moderator spricht mit seinen neugierig__ Zuschauern.",
+   "answer": "-en",
+   "declension": "mixed",
+   "case": "dative",
+   "gender": "plural",
+   "adjective": "neugierig",
+   "noun": "Zuschauer",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-57",
+   "sentence": "Die Bedingungen eines langfristig__ Mietvertrages sind wichtig.",
+   "answer": "-en",
+   "declension": "mixed",
+   "case": "genitive",
+   "gender": "masculine",
+   "adjective": "langfristig",
+   "noun": "Mietvertrag",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-58",
+   "sentence": "Die Antwort eines hilfsbereit__ Handwerkers war sehr freundlich.",
+   "answer": "-en",
+   "declension": "mixed",
+   "case": "genitive",
+   "gender": "masculine",
+   "adjective": "hilfsbereit",
+   "noun": "Handwerker",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-59",
+   "sentence": "Die Chefin einer erfolgreich__ Fluggesellschaft kommt aus Berlin.",
+   "answer": "-en",
+   "declension": "mixed",
+   "case": "genitive",
+   "gender": "feminine",
+   "adjective": "erfolgreich",
+   "noun": "Fluggesellschaft",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-60",
+   "sentence": "Die Ergebnisse einer gründlich__ Recherche sind überzeugend.",
+   "answer": "-en",
+   "declension": "mixed",
+   "case": "genitive",
+   "gender": "feminine",
+   "adjective": "gründlich",
+   "noun": "Recherche",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-61",
+   "sentence": "Die Kosten eines langfristig__ Abonnements sind niedrig.",
+   "answer": "-en",
+   "declension": "mixed",
+   "case": "genitive",
+   "gender": "neuter",
+   "adjective": "langfristig",
+   "noun": "Abonnement",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-62",
+   "sentence": "Die Ausnahmen eines offiziell__ Gesetzes sind selten.",
+   "answer": "-en",
+   "declension": "mixed",
+   "case": "genitive",
+   "gender": "neuter",
+   "adjective": "offiziell",
+   "noun": "Gesetz",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-63",
+   "sentence": "Die Geduld meiner geduldig__ Kandidaten ist beeindruckend.",
+   "answer": "-en",
+   "declension": "mixed",
+   "case": "genitive",
+   "gender": "plural",
+   "adjective": "geduldig",
+   "noun": "Kandidat",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-64",
+   "sentence": "Die Meinung meiner aufmerksam__ Zuschauer ist mir wichtig.",
+   "answer": "-en",
+   "declension": "mixed",
+   "case": "genitive",
+   "gender": "plural",
+   "adjective": "aufmerksam",
+   "noun": "Zuschauer",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-65",
+   "sentence": "ehrlich__ Mut hilft in schwierigen Situationen.",
+   "answer": "-er",
+   "declension": "strong",
+   "case": "nominative",
+   "gender": "masculine",
+   "adjective": "ehrlich",
+   "noun": "Mut",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-66",
+   "sentence": "unnötig__ Lärm stört die Nachbarn.",
+   "answer": "-er",
+   "declension": "strong",
+   "case": "nominative",
+   "gender": "masculine",
+   "adjective": "unnötig",
+   "noun": "Lärm",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-67",
+   "sentence": "offen__ Gesellschaft braucht Toleranz.",
+   "answer": "-e",
+   "declension": "strong",
+   "case": "nominative",
+   "gender": "feminine",
+   "adjective": "offen",
+   "noun": "Gesellschaft",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-68",
+   "sentence": "mutig__ Entscheidung braucht manchmal Zeit.",
+   "answer": "-e",
+   "declension": "strong",
+   "case": "nominative",
+   "gender": "feminine",
+   "adjective": "mutig",
+   "noun": "Entscheidung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-69",
+   "sentence": "ungesund__ Fertiggericht schadet der Gesundheit.",
+   "answer": "-es",
+   "declension": "strong",
+   "case": "nominative",
+   "gender": "neuter",
+   "adjective": "ungesund",
+   "noun": "Fertiggericht",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-70",
+   "sentence": "traumhaft__ Gebäck liegt auf dem Buffet.",
+   "answer": "-es",
+   "declension": "strong",
+   "case": "nominative",
+   "gender": "neuter",
+   "adjective": "traumhaft",
+   "noun": "Gebäck",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-71",
+   "sentence": "aufmerksam__ Zuschauer bemerken jeden Fehler.",
+   "answer": "-e",
+   "declension": "strong",
+   "case": "nominative",
+   "gender": "plural",
+   "adjective": "aufmerksam",
+   "noun": "Zuschauer",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-72",
+   "sentence": "fleißig__ Kandidaten bereiten sich gründlich vor.",
+   "answer": "-e",
+   "declension": "strong",
+   "case": "nominative",
+   "gender": "plural",
+   "adjective": "fleißig",
+   "noun": "Kandidat",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-73",
+   "sentence": "Ohne langfristig__ Mietvertrag hat man wenig Sicherheit.",
+   "answer": "-en",
+   "declension": "strong",
+   "case": "accusative",
+   "gender": "masculine",
+   "adjective": "langfristig",
+   "noun": "Mietvertrag",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-74",
+   "sentence": "Wir brauchen ehrlich__ Mut, um die Wahrheit zu sagen.",
+   "answer": "-en",
+   "declension": "strong",
+   "case": "accusative",
+   "gender": "masculine",
+   "adjective": "ehrlich",
+   "noun": "Mut",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-75",
+   "sentence": "Wir brauchen langfristig__ Zusammenarbeit.",
+   "answer": "-e",
+   "declension": "strong",
+   "case": "accusative",
+   "gender": "feminine",
+   "adjective": "langfristig",
+   "noun": "Zusammenarbeit",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-76",
+   "sentence": "Das Projekt braucht gründlich__ Recherche.",
+   "answer": "-e",
+   "declension": "strong",
+   "case": "accusative",
+   "gender": "feminine",
+   "adjective": "gründlich",
+   "noun": "Recherche",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-77",
+   "sentence": "Wir vermeiden ungesund__ Fertiggericht.",
+   "answer": "-es",
+   "declension": "strong",
+   "case": "accusative",
+   "gender": "neuter",
+   "adjective": "ungesund",
+   "noun": "Fertiggericht",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-78",
+   "sentence": "Die Bauern sprühen künstlich__ Gift auf die Felder.",
+   "answer": "-es",
+   "declension": "strong",
+   "case": "accusative",
+   "gender": "neuter",
+   "adjective": "künstlich",
+   "noun": "Gift",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-79",
+   "sentence": "Der Moderator begrüßt aufmerksam__ Zuschauer im Studio.",
+   "answer": "-e",
+   "declension": "strong",
+   "case": "accusative",
+   "gender": "plural",
+   "adjective": "aufmerksam",
+   "noun": "Zuschauer",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-80",
+   "sentence": "Das Unternehmen stellt motiviert__ Kandidaten ein.",
+   "answer": "-e",
+   "declension": "strong",
+   "case": "accusative",
+   "gender": "plural",
+   "adjective": "motiviert",
+   "noun": "Kandidat",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-81",
+   "sentence": "Mit sparsam__ Umgang mit Energie senkt man die Kosten.",
+   "answer": "-em",
+   "declension": "strong",
+   "case": "dative",
+   "gender": "masculine",
+   "adjective": "sparsam",
+   "noun": "Umgang",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-82",
+   "sentence": "Mit ehrlich__ Mut hat sie die Wahrheit gesagt.",
+   "answer": "-em",
+   "declension": "strong",
+   "case": "dative",
+   "gender": "masculine",
+   "adjective": "ehrlich",
+   "noun": "Mut",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-83",
+   "sentence": "Mit ehrlich__ Absicht hat er das gesagt.",
+   "answer": "-er",
+   "declension": "strong",
+   "case": "dative",
+   "gender": "feminine",
+   "adjective": "ehrlich",
+   "noun": "Absicht",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-84",
+   "sentence": "Mit gründlich__ Recherche findet man die Wahrheit.",
+   "answer": "-er",
+   "declension": "strong",
+   "case": "dative",
+   "gender": "feminine",
+   "adjective": "gründlich",
+   "noun": "Recherche",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-85",
+   "sentence": "Mit künstlich__ Gift sollte man vorsichtig umgehen.",
+   "answer": "-em",
+   "declension": "strong",
+   "case": "dative",
+   "gender": "neuter",
+   "adjective": "künstlich",
+   "noun": "Gift",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-86",
+   "sentence": "Mit motiviert__ Personal läuft der Betrieb besser.",
+   "answer": "-em",
+   "declension": "strong",
+   "case": "dative",
+   "gender": "neuter",
+   "adjective": "motiviert",
+   "noun": "Personal",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-87",
+   "sentence": "Mit aufmerksam__ Zuschauern macht die Show mehr Spaß.",
+   "answer": "-en",
+   "declension": "strong",
+   "case": "dative",
+   "gender": "plural",
+   "adjective": "aufmerksam",
+   "noun": "Zuschauer",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-88",
+   "sentence": "Mit fleißig__ Kandidaten erreicht das Team seine Ziele.",
+   "answer": "-en",
+   "declension": "strong",
+   "case": "dative",
+   "gender": "plural",
+   "adjective": "fleißig",
+   "noun": "Kandidat",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-89",
+   "sentence": "Das ist ein Zeichen ehrlich__ Mutes.",
+   "answer": "-en",
+   "declension": "strong",
+   "case": "genitive",
+   "gender": "masculine",
+   "adjective": "ehrlich",
+   "noun": "Mut",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-90",
+   "sentence": "Die Ursache unnötig__ Lärmes ist laute Musik.",
+   "answer": "-en",
+   "declension": "strong",
+   "case": "genitive",
+   "gender": "masculine",
+   "adjective": "unnötig",
+   "noun": "Lärm",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-91",
+   "sentence": "Der Wert langfristig__ Zusammenarbeit wird oft unterschätzt.",
+   "answer": "-er",
+   "declension": "strong",
+   "case": "genitive",
+   "gender": "feminine",
+   "adjective": "langfristig",
+   "noun": "Zusammenarbeit",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-92",
+   "sentence": "Die Ergebnisse gründlich__ Recherche helfen beim Projekt.",
+   "answer": "-er",
+   "declension": "strong",
+   "case": "genitive",
+   "gender": "feminine",
+   "adjective": "gründlich",
+   "noun": "Recherche",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-93",
+   "sentence": "Die Folgen feucht__ Klimas sind für die Bauern schwer.",
+   "answer": "-en",
+   "declension": "strong",
+   "case": "genitive",
+   "gender": "neuter",
+   "adjective": "feucht",
+   "noun": "Klima",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-94",
+   "sentence": "Die Wirkung künstlich__ Giftes auf Bienen ist gefährlich.",
+   "answer": "-en",
+   "declension": "strong",
+   "case": "genitive",
+   "gender": "neuter",
+   "adjective": "künstlich",
+   "noun": "Gift",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-95",
+   "sentence": "Die Meinung aufmerksam__ Zuschauer ist der Jury wichtig.",
+   "answer": "-er",
+   "declension": "strong",
+   "case": "genitive",
+   "gender": "plural",
+   "adjective": "aufmerksam",
+   "noun": "Zuschauer",
+   "source": "curated"
+  },
+  {
+   "id": "decl-adj-curated-96",
+   "sentence": "Die Qualität fleißig__ Kandidaten zeigt sich im Test.",
+   "answer": "-er",
+   "declension": "strong",
+   "case": "genitive",
+   "gender": "plural",
+   "adjective": "fleißig",
+   "noun": "Kandidat",
+   "source": "curated"
+  }
+ ],
+ "nounCases": [
+  {
+   "id": "decl-noun-curated-1",
+   "sentence": "__ wird jeden Dienstag abgeholt.",
+   "answer": "Der Abfall",
+   "case": "nominative",
+   "gender": "masculine",
+   "noun": "Abfall",
+   "article": "der",
+   "choices": [
+    "Der Abfall",
+    "Den Abfall",
+    "Dem Abfall",
+    "Des Abfalles"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-2",
+   "sentence": "__ war schwierig, aber jetzt läuft es gut.",
+   "answer": "Der Anfang",
+   "case": "nominative",
+   "gender": "masculine",
+   "noun": "Anfang",
+   "article": "der",
+   "choices": [
+    "Der Anfang",
+    "Den Anfang",
+    "Dem Anfang",
+    "Des Anfanges"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-3",
+   "sentence": "__ hat den Vertrag geprüft.",
+   "answer": "Der Anwalt",
+   "case": "nominative",
+   "gender": "masculine",
+   "noun": "Anwalt",
+   "article": "der",
+   "choices": [
+    "Der Anwalt",
+    "Den Anwalt",
+    "Dem Anwalt",
+    "Des Anwaltes"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-4",
+   "sentence": "__ muss bis Freitag fertig sein.",
+   "answer": "Der Auftrag",
+   "case": "nominative",
+   "gender": "masculine",
+   "noun": "Auftrag",
+   "article": "der",
+   "choices": [
+    "Der Auftrag",
+    "Den Auftrag",
+    "Dem Auftrag",
+    "Des Auftrages"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-5",
+   "sentence": "__ gilt noch bis Ende des Monats.",
+   "answer": "Der Gutschein",
+   "case": "nominative",
+   "gender": "masculine",
+   "noun": "Gutschein",
+   "article": "der",
+   "choices": [
+    "Der Gutschein",
+    "Den Gutschein",
+    "Dem Gutschein",
+    "Des Gutscheins"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-6",
+   "sentence": "__ hat schon viel Erfahrung.",
+   "answer": "Der Kandidat",
+   "case": "nominative",
+   "gender": "masculine",
+   "noun": "Kandidat",
+   "article": "der",
+   "choices": [
+    "Der Kandidat",
+    "Den Kandidaten",
+    "Dem Kandidaten",
+    "Des Kandidaten"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-7",
+   "sentence": "__ ist auf zwei Jahre befristet.",
+   "answer": "Der Mietvertrag",
+   "case": "nominative",
+   "gender": "masculine",
+   "noun": "Mietvertrag",
+   "article": "der",
+   "choices": [
+    "Der Mietvertrag",
+    "Den Mietvertrag",
+    "Dem Mietvertrag",
+    "Des Mietvertrages"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-8",
+   "sentence": "__ zwischen den Nachbarn ist gelöst.",
+   "answer": "Der Konflikt",
+   "case": "nominative",
+   "gender": "masculine",
+   "noun": "Konflikt",
+   "article": "der",
+   "choices": [
+    "Der Konflikt",
+    "Den Konflikt",
+    "Dem Konflikt",
+    "Des Konfliktes"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-9",
+   "sentence": "__ hilft mir, nichts zu vergessen.",
+   "answer": "Der Terminkalender",
+   "case": "nominative",
+   "gender": "masculine",
+   "noun": "Terminkalender",
+   "article": "der",
+   "choices": [
+    "Der Terminkalender",
+    "Den Terminkalender",
+    "Dem Terminkalender",
+    "Des Terminkalenders"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-10",
+   "sentence": "__ hat sich über das Ergebnis geärgert.",
+   "answer": "Der Zuschauer",
+   "case": "nominative",
+   "gender": "masculine",
+   "noun": "Zuschauer",
+   "article": "der",
+   "choices": [
+    "Der Zuschauer",
+    "Den Zuschauer",
+    "Dem Zuschauer",
+    "Des Zuschauers"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-11",
+   "sentence": "__ der Firma war richtig.",
+   "answer": "Die Entscheidung",
+   "case": "nominative",
+   "gender": "feminine",
+   "noun": "Entscheidung",
+   "article": "die",
+   "choices": [
+    "Die Entscheidung",
+    "Der Entscheidung"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-12",
+   "sentence": "__ für den Vertrag ist klar.",
+   "answer": "Die Bedingung",
+   "case": "nominative",
+   "gender": "feminine",
+   "noun": "Bedingung",
+   "article": "die",
+   "choices": [
+    "Die Bedingung",
+    "Der Bedingung"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-13",
+   "sentence": "__ aus Berlin kam heute an.",
+   "answer": "Die Botschaft",
+   "case": "nominative",
+   "gender": "feminine",
+   "noun": "Botschaft",
+   "article": "die",
+   "choices": [
+    "Die Botschaft",
+    "Der Botschaft"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-14",
+   "sentence": "__ des Anwalts war überzeugend.",
+   "answer": "Die Erklärung",
+   "case": "nominative",
+   "gender": "feminine",
+   "noun": "Erklärung",
+   "article": "die",
+   "choices": [
+    "Die Erklärung",
+    "Der Erklärung"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-15",
+   "sentence": "__ zwischen den Ländern ist offen.",
+   "answer": "Die Grenze",
+   "case": "nominative",
+   "gender": "feminine",
+   "noun": "Grenze",
+   "article": "die",
+   "choices": [
+    "Die Grenze",
+    "Der Grenze"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-16",
+   "sentence": "__ kam leider per E-Mail.",
+   "answer": "Die Kündigung",
+   "case": "nominative",
+   "gender": "feminine",
+   "noun": "Kündigung",
+   "article": "die",
+   "choices": [
+    "Die Kündigung",
+    "Der Kündigung"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-17",
+   "sentence": "__ liegt noch in meiner Tasche.",
+   "answer": "Die Quittung",
+   "case": "nominative",
+   "gender": "feminine",
+   "noun": "Quittung",
+   "article": "die",
+   "choices": [
+    "Die Quittung",
+    "Der Quittung"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-18",
+   "sentence": "__ hat drei Wochen gedauert.",
+   "answer": "Die Recherche",
+   "case": "nominative",
+   "gender": "feminine",
+   "noun": "Recherche",
+   "article": "die",
+   "choices": [
+    "Die Recherche",
+    "Der Recherche"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-19",
+   "sentence": "__ beginnt um acht Uhr.",
+   "answer": "Die Versammlung",
+   "case": "nominative",
+   "gender": "feminine",
+   "noun": "Versammlung",
+   "article": "die",
+   "choices": [
+    "Die Versammlung",
+    "Der Versammlung"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-20",
+   "sentence": "__ mit dem Partner klappt gut.",
+   "answer": "Die Zusammenarbeit",
+   "case": "nominative",
+   "gender": "feminine",
+   "noun": "Zusammenarbeit",
+   "article": "die",
+   "choices": [
+    "Die Zusammenarbeit",
+    "Der Zusammenarbeit"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-21",
+   "sentence": "__ bei der Prüfung war komisch.",
+   "answer": "Das Gefühl",
+   "case": "nominative",
+   "gender": "neuter",
+   "noun": "Gefühl",
+   "article": "das",
+   "choices": [
+    "Das Gefühl",
+    "Dem Gefühl",
+    "Des Gefühls"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-22",
+   "sentence": "__ gilt seit letztem Jahr.",
+   "answer": "Das Gesetz",
+   "case": "nominative",
+   "gender": "neuter",
+   "noun": "Gesetz",
+   "article": "das",
+   "choices": [
+    "Das Gesetz",
+    "Dem Gesetz",
+    "Des Gesetzes"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-23",
+   "sentence": "__ fiel heute überraschend streng aus.",
+   "answer": "Das Urteil",
+   "case": "nominative",
+   "gender": "neuter",
+   "noun": "Urteil",
+   "article": "das",
+   "choices": [
+    "Das Urteil",
+    "Dem Urteil",
+    "Des Urteiles"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-24",
+   "sentence": "__ hat den Beitrag nicht gezahlt.",
+   "answer": "Das Mitglied",
+   "case": "nominative",
+   "gender": "neuter",
+   "noun": "Mitglied",
+   "article": "das",
+   "choices": [
+    "Das Mitglied",
+    "Dem Mitglied",
+    "Des Mitgliedes"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-25",
+   "sentence": "__ läuft bis Dezember.",
+   "answer": "Das Abonnement",
+   "case": "nominative",
+   "gender": "neuter",
+   "noun": "Abonnement",
+   "article": "das",
+   "choices": [
+    "Das Abonnement",
+    "Dem Abonnement",
+    "Des Abonnements"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-26",
+   "sentence": "__ in der Region verändert sich.",
+   "answer": "Das Klima",
+   "case": "nominative",
+   "gender": "neuter",
+   "noun": "Klima",
+   "article": "das",
+   "choices": [
+    "Das Klima",
+    "Dem Klima",
+    "Des Klimas"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-27",
+   "sentence": "__ bleibt zwischen uns.",
+   "answer": "Das Geheimnis",
+   "case": "nominative",
+   "gender": "neuter",
+   "noun": "Geheimnis",
+   "article": "das",
+   "choices": [
+    "Das Geheimnis",
+    "Dem Geheimnis",
+    "Des Geheimnisses"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-28",
+   "sentence": "__ war besonders spannend.",
+   "answer": "Das Kapitel",
+   "case": "nominative",
+   "gender": "neuter",
+   "noun": "Kapitel",
+   "article": "das",
+   "choices": [
+    "Das Kapitel",
+    "Dem Kapitel",
+    "Des Kapitels"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-29",
+   "sentence": "__ liegen leider nur auf Englisch vor.",
+   "answer": "Die Anleitungen",
+   "case": "nominative",
+   "gender": "plural",
+   "noun": "Anleitung",
+   "article": "die",
+   "choices": [
+    "Die Anleitungen",
+    "Den Anleitungen",
+    "Der Anleitungen"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-30",
+   "sentence": "__ haben kräftig applaudiert.",
+   "answer": "Die Zuschauer",
+   "case": "nominative",
+   "gender": "plural",
+   "noun": "Zuschauer",
+   "article": "die",
+   "choices": [
+    "Die Zuschauer",
+    "Den Zuschauern",
+    "Der Zuschauer"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-31",
+   "sentence": "Ich habe __ heute abgeschickt.",
+   "answer": "den Auftrag",
+   "case": "accusative",
+   "gender": "masculine",
+   "noun": "Auftrag",
+   "article": "den",
+   "choices": [
+    "der Auftrag",
+    "den Auftrag",
+    "dem Auftrag",
+    "des Auftrages"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-32",
+   "sentence": "Sie liest __ jeden Morgen.",
+   "answer": "den Beitrag",
+   "case": "accusative",
+   "gender": "masculine",
+   "noun": "Beitrag",
+   "article": "den",
+   "choices": [
+    "der Beitrag",
+    "den Beitrag",
+    "dem Beitrag",
+    "des Beitrages"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-33",
+   "sentence": "Wir brauchen __ für die Versicherung.",
+   "answer": "den Beleg",
+   "case": "accusative",
+   "gender": "masculine",
+   "noun": "Beleg",
+   "article": "den",
+   "choices": [
+    "der Beleg",
+    "den Beleg",
+    "dem Beleg",
+    "des Beleges"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-34",
+   "sentence": "Er hat __ gestern überwiesen.",
+   "answer": "den Betrag",
+   "case": "accusative",
+   "gender": "masculine",
+   "noun": "Betrag",
+   "article": "den",
+   "choices": [
+    "der Betrag",
+    "den Betrag",
+    "dem Betrag",
+    "des Betrages"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-35",
+   "sentence": "Die Firma prüft __ der Kunden.",
+   "answer": "den Bedarf",
+   "case": "accusative",
+   "gender": "masculine",
+   "noun": "Bedarf",
+   "article": "den",
+   "choices": [
+    "der Bedarf",
+    "den Bedarf",
+    "dem Bedarf",
+    "des Bedarfes"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-36",
+   "sentence": "Ich kenne __ dieser Lösung.",
+   "answer": "den Nachteil",
+   "case": "accusative",
+   "gender": "masculine",
+   "noun": "Nachteil",
+   "article": "den",
+   "choices": [
+    "der Nachteil",
+    "den Nachteil",
+    "dem Nachteil",
+    "des Nachteiles"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-37",
+   "sentence": "Der Chef liest __ der Mail.",
+   "answer": "den Inhalt",
+   "case": "accusative",
+   "gender": "masculine",
+   "noun": "Inhalt",
+   "article": "den",
+   "choices": [
+    "der Inhalt",
+    "den Inhalt",
+    "dem Inhalt",
+    "des Inhaltes"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-38",
+   "sentence": "Wir haben __ digital gespeichert.",
+   "answer": "den Terminkalender",
+   "case": "accusative",
+   "gender": "masculine",
+   "noun": "Terminkalender",
+   "article": "den",
+   "choices": [
+    "der Terminkalender",
+    "den Terminkalender",
+    "dem Terminkalender",
+    "des Terminkalenders"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-39",
+   "sentence": "Ich begrüße __, aber ich sehe ein Problem.",
+   "answer": "den Gedanken",
+   "case": "accusative",
+   "gender": "masculine",
+   "noun": "Gedanke",
+   "article": "den",
+   "choices": [
+    "der Gedanke",
+    "den Gedanken",
+    "dem Gedanken",
+    "des Gedankens"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-40",
+   "sentence": "Der Lehrer lobt __.",
+   "answer": "den Kandidaten",
+   "case": "accusative",
+   "gender": "masculine",
+   "noun": "Kandidat",
+   "article": "den",
+   "choices": [
+    "der Kandidat",
+    "den Kandidaten",
+    "dem Kandidaten",
+    "des Kandidaten"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-41",
+   "sentence": "Die Schule hat __ für den Umweltschutz organisiert.",
+   "answer": "die Aktion",
+   "case": "accusative",
+   "gender": "feminine",
+   "noun": "Aktion",
+   "article": "die",
+   "choices": [
+    "die Aktion",
+    "der Aktion"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-42",
+   "sentence": "Sie haben __ noch nicht geprüft.",
+   "answer": "die Annahme",
+   "case": "accusative",
+   "gender": "feminine",
+   "noun": "Annahme",
+   "article": "die",
+   "choices": [
+    "die Annahme",
+    "der Annahme"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-43",
+   "sentence": "Ich habe __ vergessen.",
+   "answer": "die Ausnahme",
+   "case": "accusative",
+   "gender": "feminine",
+   "noun": "Ausnahme",
+   "article": "die",
+   "choices": [
+    "die Ausnahme",
+    "der Ausnahme"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-44",
+   "sentence": "Wir besprechen __ der Kandidaten.",
+   "answer": "die Auswahl",
+   "case": "accusative",
+   "gender": "feminine",
+   "noun": "Auswahl",
+   "article": "die",
+   "choices": [
+    "die Auswahl",
+    "der Auswahl"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-45",
+   "sentence": "Die Firma hat __ genutzt.",
+   "answer": "die Gelegenheit",
+   "case": "accusative",
+   "gender": "feminine",
+   "noun": "Gelegenheit",
+   "article": "die",
+   "choices": [
+    "die Gelegenheit",
+    "der Gelegenheit"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-46",
+   "sentence": "Die Mannschaft muss __ akzeptieren.",
+   "answer": "die Niederlage",
+   "case": "accusative",
+   "gender": "feminine",
+   "noun": "Niederlage",
+   "article": "die",
+   "choices": [
+    "die Niederlage",
+    "der Niederlage"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-47",
+   "sentence": "Die Polizei hat __ schnell erkannt.",
+   "answer": "die Gefahr",
+   "case": "accusative",
+   "gender": "feminine",
+   "noun": "Gefahr",
+   "article": "die",
+   "choices": [
+    "die Gefahr",
+    "der Gefahr"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-48",
+   "sentence": "Ich schreibe __ mit der Hand.",
+   "answer": "die Quittung",
+   "case": "accusative",
+   "gender": "feminine",
+   "noun": "Quittung",
+   "article": "die",
+   "choices": [
+    "die Quittung",
+    "der Quittung"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-49",
+   "sentence": "Die Universität veröffentlicht __ nächste Woche.",
+   "answer": "die Studie",
+   "case": "accusative",
+   "gender": "feminine",
+   "noun": "Studie",
+   "article": "die",
+   "choices": [
+    "die Studie",
+    "der Studie"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-50",
+   "sentence": "Wir dokumentieren __ in dem Bericht.",
+   "answer": "die Tatsache",
+   "case": "accusative",
+   "gender": "feminine",
+   "noun": "Tatsache",
+   "article": "die",
+   "choices": [
+    "die Tatsache",
+    "der Tatsache"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-51",
+   "sentence": "Ich habe __ gestern gekündigt.",
+   "answer": "das Abonnement",
+   "case": "accusative",
+   "gender": "neuter",
+   "noun": "Abonnement",
+   "article": "das",
+   "choices": [
+    "das Abonnement",
+    "dem Abonnement",
+    "des Abonnements"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-52",
+   "sentence": "Das Unternehmen prüft __ noch einmal.",
+   "answer": "das Detail",
+   "case": "accusative",
+   "gender": "neuter",
+   "noun": "Detail",
+   "article": "das",
+   "choices": [
+    "das Detail",
+    "dem Detail",
+    "des Details"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-53",
+   "sentence": "Ich habe __, dass etwas nicht stimmt.",
+   "answer": "das Gefühl",
+   "case": "accusative",
+   "gender": "neuter",
+   "noun": "Gefühl",
+   "article": "das",
+   "choices": [
+    "das Gefühl",
+    "dem Gefühl",
+    "des Gefühls"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-54",
+   "sentence": "Er hat __ weitererzählt.",
+   "answer": "das Geheimnis",
+   "case": "accusative",
+   "gender": "neuter",
+   "noun": "Geheimnis",
+   "article": "das",
+   "choices": [
+    "das Geheimnis",
+    "dem Geheimnis",
+    "des Geheimnisses"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-55",
+   "sentence": "Die Klasse liest __ bis Freitag.",
+   "answer": "das Kapitel",
+   "case": "accusative",
+   "gender": "neuter",
+   "noun": "Kapitel",
+   "article": "das",
+   "choices": [
+    "das Kapitel",
+    "dem Kapitel",
+    "des Kapitels"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-56",
+   "sentence": "Wir haben __ in den Korb gelegt.",
+   "answer": "das Kissen",
+   "case": "accusative",
+   "gender": "neuter",
+   "noun": "Kissen",
+   "article": "das",
+   "choices": [
+    "das Kissen",
+    "dem Kissen",
+    "des Kissens"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-57",
+   "sentence": "Sie hat __ für die Party geliehen.",
+   "answer": "das Kostüm",
+   "case": "accusative",
+   "gender": "neuter",
+   "noun": "Kostüm",
+   "article": "das",
+   "choices": [
+    "das Kostüm",
+    "dem Kostüm",
+    "des Kostüms"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-58",
+   "sentence": "Ich packe __ in meinen Rucksack.",
+   "answer": "das Taschenmesser",
+   "case": "accusative",
+   "gender": "neuter",
+   "noun": "Taschenmesser",
+   "article": "das",
+   "choices": [
+    "das Taschenmesser",
+    "dem Taschenmesser",
+    "des Taschenmessers"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-59",
+   "sentence": "Die Firma zahlt __ erst am Monatsende.",
+   "answer": "die Überstunden",
+   "case": "accusative",
+   "gender": "plural",
+   "noun": "Überstunde",
+   "article": "die",
+   "choices": [
+    "die Überstunden",
+    "den Überstunden",
+    "der Überstunden"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-60",
+   "sentence": "Die Firma veröffentlicht __ auf ihrer Website.",
+   "answer": "die Stellenanzeigen",
+   "case": "accusative",
+   "gender": "plural",
+   "noun": "Stellenanzeige",
+   "article": "die",
+   "choices": [
+    "die Stellenanzeigen",
+    "den Stellenanzeigen",
+    "der Stellenanzeigen"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-61",
+   "sentence": "Mit __ kann man das Essen bezahlen.",
+   "answer": "dem Gutschein",
+   "case": "dative",
+   "gender": "masculine",
+   "noun": "Gutschein",
+   "article": "dem",
+   "choices": [
+    "der Gutschein",
+    "den Gutschein",
+    "dem Gutschein",
+    "des Gutscheins"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-62",
+   "sentence": "Er spricht mit __ über den Vertrag.",
+   "answer": "dem Anwalt",
+   "case": "dative",
+   "gender": "masculine",
+   "noun": "Anwalt",
+   "article": "dem",
+   "choices": [
+    "der Anwalt",
+    "den Anwalt",
+    "dem Anwalt",
+    "des Anwaltes"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-63",
+   "sentence": "Die Firma arbeitet mit __ zusammen.",
+   "answer": "dem Verlag",
+   "case": "dative",
+   "gender": "masculine",
+   "noun": "Verlag",
+   "article": "dem",
+   "choices": [
+    "der Verlag",
+    "den Verlag",
+    "dem Verlag",
+    "des Verlages"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-64",
+   "sentence": "Der Lärm kommt von __ gegenüber.",
+   "answer": "dem Betrieb",
+   "case": "dative",
+   "gender": "masculine",
+   "noun": "Betrieb",
+   "article": "dem",
+   "choices": [
+    "der Betrieb",
+    "den Betrieb",
+    "dem Betrieb",
+    "des Betriebes"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-65",
+   "sentence": "Ich habe mit __ einen Termin.",
+   "answer": "dem Handwerker",
+   "case": "dative",
+   "gender": "masculine",
+   "noun": "Handwerker",
+   "article": "dem",
+   "choices": [
+    "der Handwerker",
+    "den Handwerker",
+    "dem Handwerker",
+    "des Handwerkers"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-66",
+   "sentence": "Sie wohnt in __ von München.",
+   "answer": "dem Vorort",
+   "case": "dative",
+   "gender": "masculine",
+   "noun": "Vorort",
+   "article": "dem",
+   "choices": [
+    "der Vorort",
+    "den Vorort",
+    "dem Vorort",
+    "des Vorortes"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-67",
+   "sentence": "Wir danken __ für das Gespräch.",
+   "answer": "dem Richter",
+   "case": "dative",
+   "gender": "masculine",
+   "noun": "Richter",
+   "article": "dem",
+   "choices": [
+    "der Richter",
+    "den Richter",
+    "dem Richter",
+    "des Richters"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-68",
+   "sentence": "Der Staat hilft __ in Not.",
+   "answer": "dem Bürger",
+   "case": "dative",
+   "gender": "masculine",
+   "noun": "Bürger",
+   "article": "dem",
+   "choices": [
+    "der Bürger",
+    "den Bürger",
+    "dem Bürger",
+    "des Bürgers"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-69",
+   "sentence": "Der Lehrer antwortet __ freundlich.",
+   "answer": "dem Kandidaten",
+   "case": "dative",
+   "gender": "masculine",
+   "noun": "Kandidat",
+   "article": "dem",
+   "choices": [
+    "der Kandidat",
+    "den Kandidaten",
+    "dem Kandidaten",
+    "des Kandidaten"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-70",
+   "sentence": "Die Firma schickt __ die Unterlagen.",
+   "answer": "dem Gegner",
+   "case": "dative",
+   "gender": "masculine",
+   "noun": "Gegner",
+   "article": "dem",
+   "choices": [
+    "der Gegner",
+    "den Gegner",
+    "dem Gegner",
+    "des Gegners"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-71",
+   "sentence": "Ich fahre mit __ zur Arbeit.",
+   "answer": "der U-Bahn",
+   "case": "dative",
+   "gender": "feminine",
+   "noun": "U-Bahn",
+   "article": "der",
+   "choices": [
+    "die U-Bahn",
+    "der U-Bahn"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-72",
+   "sentence": "Sie hilft __ beim Fest.",
+   "answer": "der Gemeinschaft",
+   "case": "dative",
+   "gender": "feminine",
+   "noun": "Gemeinschaft",
+   "article": "der",
+   "choices": [
+    "die Gemeinschaft",
+    "der Gemeinschaft"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-73",
+   "sentence": "Nach __ gab es viele Fragen.",
+   "answer": "der Diskussion",
+   "case": "dative",
+   "gender": "feminine",
+   "noun": "Diskussion",
+   "article": "der",
+   "choices": [
+    "die Diskussion",
+    "der Diskussion"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-74",
+   "sentence": "Wir treffen uns in __ am Fluss.",
+   "answer": "der Gegend",
+   "case": "dative",
+   "gender": "feminine",
+   "noun": "Gegend",
+   "article": "der",
+   "choices": [
+    "die Gegend",
+    "der Gegend"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-75",
+   "sentence": "Die Stadt dankt __ für ihr Engagement.",
+   "answer": "der Bürgerin",
+   "case": "dative",
+   "gender": "feminine",
+   "noun": "Bürgerin",
+   "article": "der",
+   "choices": [
+    "die Bürgerin",
+    "der Bürgerin"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-76",
+   "sentence": "Das Problem liegt in __.",
+   "answer": "der Verwaltung",
+   "case": "dative",
+   "gender": "feminine",
+   "noun": "Verwaltung",
+   "article": "der",
+   "choices": [
+    "die Verwaltung",
+    "der Verwaltung"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-77",
+   "sentence": "Mit __ bin ich nicht zufrieden.",
+   "answer": "der Geschwindigkeit",
+   "case": "dative",
+   "gender": "feminine",
+   "noun": "Geschwindigkeit",
+   "article": "der",
+   "choices": [
+    "die Geschwindigkeit",
+    "der Geschwindigkeit"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-78",
+   "sentence": "Sie arbeitet in __.",
+   "answer": "der Industrie",
+   "case": "dative",
+   "gender": "feminine",
+   "noun": "Industrie",
+   "article": "der",
+   "choices": [
+    "die Industrie",
+    "der Industrie"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-79",
+   "sentence": "Mit __ dauert die Reise länger.",
+   "answer": "der Eisenbahn",
+   "case": "dative",
+   "gender": "feminine",
+   "noun": "Eisenbahn",
+   "article": "der",
+   "choices": [
+    "die Eisenbahn",
+    "der Eisenbahn"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-80",
+   "sentence": "Mit __ hat sie sich lange beschäftigt.",
+   "answer": "der Ernährung",
+   "case": "dative",
+   "gender": "feminine",
+   "noun": "Ernährung",
+   "article": "der",
+   "choices": [
+    "die Ernährung",
+    "der Ernährung"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-81",
+   "sentence": "Ich fahre mit __ über den See.",
+   "answer": "dem Boot",
+   "case": "dative",
+   "gender": "neuter",
+   "noun": "Boot",
+   "article": "dem",
+   "choices": [
+    "das Boot",
+    "dem Boot",
+    "des Bootes"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-82",
+   "sentence": "Der Computer ist mit __ verbunden.",
+   "answer": "dem Netzwerk",
+   "case": "dative",
+   "gender": "neuter",
+   "noun": "Netzwerk",
+   "article": "dem",
+   "choices": [
+    "das Netzwerk",
+    "dem Netzwerk",
+    "des Netzwerkes"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-83",
+   "sentence": "Wir wohnen in __ in den Alpen.",
+   "answer": "dem Gebirge",
+   "case": "dative",
+   "gender": "neuter",
+   "noun": "Gebirge",
+   "article": "dem",
+   "choices": [
+    "das Gebirge",
+    "dem Gebirge",
+    "des Gebirges"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-84",
+   "sentence": "Mit __ darfst du einreisen.",
+   "answer": "dem Visum",
+   "case": "dative",
+   "gender": "neuter",
+   "noun": "Visum",
+   "article": "dem",
+   "choices": [
+    "das Visum",
+    "dem Visum",
+    "des Visums"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-85",
+   "sentence": "Der Arzt spricht mit __ über die Änderung.",
+   "answer": "dem Personal",
+   "case": "dative",
+   "gender": "neuter",
+   "noun": "Personal",
+   "article": "dem",
+   "choices": [
+    "das Personal",
+    "dem Personal",
+    "des Personals"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-86",
+   "sentence": "Ich habe mich mit __ verletzt.",
+   "answer": "dem Werkzeug",
+   "case": "dative",
+   "gender": "neuter",
+   "noun": "Werkzeug",
+   "article": "dem",
+   "choices": [
+    "das Werkzeug",
+    "dem Werkzeug",
+    "des Werkzeuges"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-87",
+   "sentence": "Die Klasse besucht ein Seminar in __.",
+   "answer": "dem Institut",
+   "case": "dative",
+   "gender": "neuter",
+   "noun": "Institut",
+   "article": "dem",
+   "choices": [
+    "das Institut",
+    "dem Institut",
+    "des Institutes"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-88",
+   "sentence": "Mit __ bin ich zufrieden.",
+   "answer": "dem Tempo",
+   "case": "dative",
+   "gender": "neuter",
+   "noun": "Tempo",
+   "article": "dem",
+   "choices": [
+    "das Tempo",
+    "dem Tempo",
+    "des Tempos"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-89",
+   "sentence": "Wir sprechen mit __ über das Projekt.",
+   "answer": "den Kandidaten",
+   "case": "dative",
+   "gender": "plural",
+   "noun": "Kandidat",
+   "article": "den",
+   "choices": [
+    "die Kandidaten",
+    "den Kandidaten",
+    "der Kandidaten"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-90",
+   "sentence": "Die Experten sprechen mit __ über den Film.",
+   "answer": "den Zuschauern",
+   "case": "dative",
+   "gender": "plural",
+   "noun": "Zuschauer",
+   "article": "den",
+   "choices": [
+    "die Zuschauer",
+    "den Zuschauern",
+    "der Zuschauer"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-91",
+   "sentence": "Die Regeln __ sind klar.",
+   "answer": "des Mietvertrages",
+   "case": "genitive",
+   "gender": "masculine",
+   "noun": "Mietvertrag",
+   "article": "des",
+   "choices": [
+    "der Mietvertrag",
+    "den Mietvertrag",
+    "dem Mietvertrag",
+    "des Mietvertrages"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-92",
+   "sentence": "Die Unterschrift __ fehlt noch.",
+   "answer": "des Anwaltes",
+   "case": "genitive",
+   "gender": "masculine",
+   "noun": "Anwalt",
+   "article": "des",
+   "choices": [
+    "der Anwalt",
+    "den Anwalt",
+    "dem Anwalt",
+    "des Anwaltes"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-93",
+   "sentence": "Die Höhe __ überrascht mich.",
+   "answer": "des Betrages",
+   "case": "genitive",
+   "gender": "masculine",
+   "noun": "Betrag",
+   "article": "des",
+   "choices": [
+    "der Betrag",
+    "den Betrag",
+    "dem Betrag",
+    "des Betrages"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-94",
+   "sentence": "Die Qualität __ ist sehr gut.",
+   "answer": "des Stoffes",
+   "case": "genitive",
+   "gender": "masculine",
+   "noun": "Stoff",
+   "article": "des",
+   "choices": [
+    "der Stoff",
+    "den Stoff",
+    "dem Stoff",
+    "des Stoffes"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-95",
+   "sentence": "Die Meinung __ ist wichtig.",
+   "answer": "des Richters",
+   "case": "genitive",
+   "gender": "masculine",
+   "noun": "Richter",
+   "article": "des",
+   "choices": [
+    "der Richter",
+    "den Richter",
+    "dem Richter",
+    "des Richters"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-96",
+   "sentence": "Der Inhalt __ ist schwer zu lesen.",
+   "answer": "des Beleges",
+   "case": "genitive",
+   "gender": "masculine",
+   "noun": "Beleg",
+   "article": "des",
+   "choices": [
+    "der Beleg",
+    "den Beleg",
+    "dem Beleg",
+    "des Beleges"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-97",
+   "sentence": "Die Kosten __ steigen.",
+   "answer": "des Umweltschutzes",
+   "case": "genitive",
+   "gender": "masculine",
+   "noun": "Umweltschutz",
+   "article": "des",
+   "choices": [
+    "der Umweltschutz",
+    "den Umweltschutz",
+    "dem Umweltschutz",
+    "des Umweltschutzes"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-98",
+   "sentence": "Der Wert __ beträgt zwanzig Euro.",
+   "answer": "des Gutscheins",
+   "case": "genitive",
+   "gender": "masculine",
+   "noun": "Gutschein",
+   "article": "des",
+   "choices": [
+    "der Gutschein",
+    "den Gutschein",
+    "dem Gutschein",
+    "des Gutscheins"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-99",
+   "sentence": "Die Ergebnisse __ waren positiv.",
+   "answer": "des Zeitraumes",
+   "case": "genitive",
+   "gender": "masculine",
+   "noun": "Zeitraum",
+   "article": "des",
+   "choices": [
+    "der Zeitraum",
+    "den Zeitraum",
+    "dem Zeitraum",
+    "des Zeitraumes"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-100",
+   "sentence": "Die Rolle __ sollte man nicht unterschätzen.",
+   "answer": "des Zufalles",
+   "case": "genitive",
+   "gender": "masculine",
+   "noun": "Zufall",
+   "article": "des",
+   "choices": [
+    "der Zufall",
+    "den Zufall",
+    "dem Zufall",
+    "des Zufalles"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-101",
+   "sentence": "Die Qualität __ ist ausgezeichnet.",
+   "answer": "der Zusammenarbeit",
+   "case": "genitive",
+   "gender": "feminine",
+   "noun": "Zusammenarbeit",
+   "article": "der",
+   "choices": [
+    "die Zusammenarbeit",
+    "der Zusammenarbeit"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-102",
+   "sentence": "Die Ursache __ liegt in der Politik.",
+   "answer": "der Krise",
+   "case": "genitive",
+   "gender": "feminine",
+   "noun": "Krise",
+   "article": "der",
+   "choices": [
+    "die Krise",
+    "der Krise"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-103",
+   "sentence": "Die Ergebnisse __ waren überzeugend.",
+   "answer": "der Recherche",
+   "case": "genitive",
+   "gender": "feminine",
+   "noun": "Recherche",
+   "article": "der",
+   "choices": [
+    "die Recherche",
+    "der Recherche"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-104",
+   "sentence": "Die Regierung __ hat das Gesetz geändert.",
+   "answer": "der Region",
+   "case": "genitive",
+   "gender": "feminine",
+   "noun": "Region",
+   "article": "der",
+   "choices": [
+    "die Region",
+    "der Region"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-105",
+   "sentence": "Die Kosten __ übernimmt die Firma.",
+   "answer": "der Lieferung",
+   "case": "genitive",
+   "gender": "feminine",
+   "noun": "Lieferung",
+   "article": "der",
+   "choices": [
+    "die Lieferung",
+    "der Lieferung"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-106",
+   "sentence": "Die Regeln __ sind klar.",
+   "answer": "der Gemeinschaft",
+   "case": "genitive",
+   "gender": "feminine",
+   "noun": "Gemeinschaft",
+   "article": "der",
+   "choices": [
+    "die Gemeinschaft",
+    "der Gemeinschaft"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-107",
+   "sentence": "Die Ergebnisse __ wurden veröffentlicht.",
+   "answer": "der Studie",
+   "case": "genitive",
+   "gender": "feminine",
+   "noun": "Studie",
+   "article": "der",
+   "choices": [
+    "die Studie",
+    "der Studie"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-108",
+   "sentence": "Die Grenze __ ist erreicht.",
+   "answer": "der Belastung",
+   "case": "genitive",
+   "gender": "feminine",
+   "noun": "Belastung",
+   "article": "der",
+   "choices": [
+    "die Belastung",
+    "der Belastung"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-109",
+   "sentence": "Der Inhalt __ war klar.",
+   "answer": "der Botschaft",
+   "case": "genitive",
+   "gender": "feminine",
+   "noun": "Botschaft",
+   "article": "der",
+   "choices": [
+    "die Botschaft",
+    "der Botschaft"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-110",
+   "sentence": "Die Änderung __ muss besprochen werden.",
+   "answer": "der Arbeitszeit",
+   "case": "genitive",
+   "gender": "feminine",
+   "noun": "Arbeitszeit",
+   "article": "der",
+   "choices": [
+    "die Arbeitszeit",
+    "der Arbeitszeit"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-111",
+   "sentence": "Die Folgen __ waren im ganzen Dorf zu sehen.",
+   "answer": "des Unwetters",
+   "case": "genitive",
+   "gender": "neuter",
+   "noun": "Unwetter",
+   "article": "des",
+   "choices": [
+    "das Unwetter",
+    "dem Unwetter",
+    "des Unwetters"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-112",
+   "sentence": "Die Bedeutung __ ist umstritten.",
+   "answer": "des Gesetzes",
+   "case": "genitive",
+   "gender": "neuter",
+   "noun": "Gesetz",
+   "article": "des",
+   "choices": [
+    "das Gesetz",
+    "dem Gesetz",
+    "des Gesetzes"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-113",
+   "sentence": "Die Regeln __ sind streng.",
+   "answer": "des Gefängnisses",
+   "case": "genitive",
+   "gender": "neuter",
+   "noun": "Gefängnis",
+   "article": "des",
+   "choices": [
+    "das Gefängnis",
+    "dem Gefängnis",
+    "des Gefängnisses"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-114",
+   "sentence": "Die Dauer __ beträgt drei Tage.",
+   "answer": "der Seminare",
+   "case": "genitive",
+   "gender": "plural",
+   "noun": "Seminar",
+   "article": "der",
+   "choices": [
+    "die Seminare",
+    "den Seminaren",
+    "der Seminare"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-115",
+   "sentence": "Der Inhalt __ war überraschend.",
+   "answer": "des Kapitels",
+   "case": "genitive",
+   "gender": "neuter",
+   "noun": "Kapitel",
+   "article": "des",
+   "choices": [
+    "das Kapitel",
+    "dem Kapitel",
+    "des Kapitels"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-116",
+   "sentence": "Die Kosten __ sind niedrig.",
+   "answer": "des Abonnements",
+   "case": "genitive",
+   "gender": "neuter",
+   "noun": "Abonnement",
+   "article": "des",
+   "choices": [
+    "das Abonnement",
+    "dem Abonnement",
+    "des Abonnements"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-117",
+   "sentence": "Die Bedeutung __ war groß.",
+   "answer": "des Ereignisses",
+   "case": "genitive",
+   "gender": "neuter",
+   "noun": "Ereignis",
+   "article": "des",
+   "choices": [
+    "das Ereignis",
+    "dem Ereignis",
+    "des Ereignisses"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-118",
+   "sentence": "Die Farben __ gefallen mir.",
+   "answer": "des Kostüms",
+   "case": "genitive",
+   "gender": "neuter",
+   "noun": "Kostüm",
+   "article": "des",
+   "choices": [
+    "das Kostüm",
+    "dem Kostüm",
+    "des Kostüms"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-119",
+   "sentence": "Die Meinung __ ist gemischt.",
+   "answer": "der Zuschauer",
+   "case": "genitive",
+   "gender": "plural",
+   "noun": "Zuschauer",
+   "article": "der",
+   "choices": [
+    "die Zuschauer",
+    "den Zuschauern",
+    "der Zuschauer"
+   ],
+   "source": "curated"
+  },
+  {
+   "id": "decl-noun-curated-120",
+   "sentence": "Die Namen __ stehen auf der Liste.",
+   "answer": "der Kandidaten",
+   "case": "genitive",
+   "gender": "plural",
+   "noun": "Kandidat",
+   "article": "der",
+   "choices": [
+    "die Kandidaten",
+    "den Kandidaten",
+    "der Kandidaten"
+   ],
+   "source": "curated"
+  }
+ ],
+ "prepositions": [
+  {
+   "id": "decl-prep-curated-1",
+   "sentence": "Ich bedanke mich für __ Auftrag.",
+   "answer": "den",
+   "case": "accusative",
+   "gender": "masculine",
+   "preposition": "für",
+   "noun": "Auftrag",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-2",
+   "sentence": "Das Formular ist für __ Kandidaten.",
+   "answer": "den",
+   "case": "accusative",
+   "gender": "masculine",
+   "preposition": "für",
+   "noun": "Kandidat",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-3",
+   "sentence": "Ich habe ein Ticket für __ Seminar gekauft.",
+   "answer": "das",
+   "case": "accusative",
+   "gender": "neuter",
+   "preposition": "für",
+   "noun": "Seminar",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-4",
+   "sentence": "Die Firma sucht eine Lösung für __ Risiko.",
+   "answer": "das",
+   "case": "accusative",
+   "gender": "neuter",
+   "preposition": "für",
+   "noun": "Risiko",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-5",
+   "sentence": "Die Bedingung gilt für __ Lieferung.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "für",
+   "noun": "Lieferung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-6",
+   "sentence": "Ich brauche Material für __ Referat.",
+   "answer": "das",
+   "case": "accusative",
+   "gender": "neuter",
+   "preposition": "für",
+   "noun": "Referat",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-7",
+   "sentence": "Sie zeigt großes Interesse für __ Technik.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "für",
+   "noun": "Technik",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-8",
+   "sentence": "Für __ Übersetzung braucht sie zwei Stunden.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "für",
+   "noun": "Übersetzung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-9",
+   "sentence": "Das Programm ist für __ Zuschauer geeignet.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "plural",
+   "preposition": "für",
+   "noun": "Zuschauer",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-10",
+   "sentence": "Der Eintritt ist für __ Mitglieder kostenlos.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "plural",
+   "preposition": "für",
+   "noun": "Mitglied",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-11",
+   "sentence": "Wir sammeln Spenden für __ Bevölkerung.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "für",
+   "noun": "Bevölkerung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-12",
+   "sentence": "Das Gesetz ist wichtig für __ Umweltschutz.",
+   "answer": "den",
+   "case": "accusative",
+   "gender": "masculine",
+   "preposition": "für",
+   "noun": "Umweltschutz",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-13",
+   "sentence": "Ohne __ Gutschein kostet der Eintritt zwanzig Euro.",
+   "answer": "den",
+   "case": "accusative",
+   "gender": "masculine",
+   "preposition": "ohne",
+   "noun": "Gutschein",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-14",
+   "sentence": "Ohne __ Quittung bekommst du das Geld nicht zurück.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "ohne",
+   "noun": "Quittung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-15",
+   "sentence": "Ohne __ Anleitung ist der Aufbau schwierig.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "ohne",
+   "noun": "Anleitung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-16",
+   "sentence": "Diese Aufgabe kann man ohne __ Terminkalender nicht planen.",
+   "answer": "den",
+   "case": "accusative",
+   "gender": "masculine",
+   "preposition": "ohne",
+   "noun": "Terminkalender",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-17",
+   "sentence": "Ohne __ Erklärung kann ich die Ausgabe nicht verstehen.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "ohne",
+   "noun": "Erklärung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-18",
+   "sentence": "Ohne __ Recherche wäre der Bericht nicht überzeugend.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "ohne",
+   "noun": "Recherche",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-19",
+   "sentence": "Man kann das nicht ohne __ Geduld lernen.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "ohne",
+   "noun": "Geduld",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-20",
+   "sentence": "Ohne __ Industrie wäre die Region arm.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "ohne",
+   "noun": "Industrie",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-21",
+   "sentence": "Ohne __ Widerspruch der Anwälte gilt das Urteil sofort.",
+   "answer": "den",
+   "case": "accusative",
+   "gender": "masculine",
+   "preposition": "ohne",
+   "noun": "Widerspruch",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-22",
+   "sentence": "Ohne __ Lieferung kann die Firma nicht produzieren.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "ohne",
+   "noun": "Lieferung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-23",
+   "sentence": "Der Widerstand gegen __ Reform wächst.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "gegen",
+   "noun": "Reform",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-24",
+   "sentence": "Die Stadt klagt gegen __ Betrieb.",
+   "answer": "den",
+   "case": "accusative",
+   "gender": "masculine",
+   "preposition": "gegen",
+   "noun": "Betrieb",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-25",
+   "sentence": "Der Protest der Bürger richtet sich gegen __ Gesetz.",
+   "answer": "das",
+   "case": "accusative",
+   "gender": "neuter",
+   "preposition": "gegen",
+   "noun": "Gesetz",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-26",
+   "sentence": "Der Kampf gegen __ Lärm ist nicht leicht.",
+   "answer": "den",
+   "case": "accusative",
+   "gender": "masculine",
+   "preposition": "gegen",
+   "noun": "Lärm",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-27",
+   "sentence": "Er ist gegen __ Kündigung vorgegangen.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "gegen",
+   "noun": "Kündigung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-28",
+   "sentence": "Der Protest richtet sich gegen __ Entscheidung der Regierung.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "gegen",
+   "noun": "Entscheidung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-29",
+   "sentence": "Die Tabletten helfen gegen __ Allergie.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "gegen",
+   "noun": "Allergie",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-30",
+   "sentence": "Das Gesetz schützt gegen __ Diebstahl.",
+   "answer": "den",
+   "case": "accusative",
+   "gender": "masculine",
+   "preposition": "gegen",
+   "noun": "Diebstahl",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-31",
+   "sentence": "Die Mannschaft hat gegen __ Gegner gewonnen.",
+   "answer": "den",
+   "case": "accusative",
+   "gender": "masculine",
+   "preposition": "gegen",
+   "noun": "Gegner",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-32",
+   "sentence": "Die Bürger protestieren gegen __ Modernisierung.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "gegen",
+   "noun": "Modernisierung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-33",
+   "sentence": "Der Erfolg kam durch __ Zusammenarbeit der ganzen Gruppe.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "durch",
+   "noun": "Zusammenarbeit",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-34",
+   "sentence": "Die Reise durch __ Gebirge war anstrengend.",
+   "answer": "das",
+   "case": "accusative",
+   "gender": "neuter",
+   "preposition": "durch",
+   "noun": "Gebirge",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-35",
+   "sentence": "Die Wanderung durch __ Tal hat drei Stunden gedauert.",
+   "answer": "das",
+   "case": "accusative",
+   "gender": "neuter",
+   "preposition": "durch",
+   "noun": "Tal",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-36",
+   "sentence": "Nur durch __ Forschung können wir die Krankheit stoppen.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "durch",
+   "noun": "Forschung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-37",
+   "sentence": "Der Schaden entstand durch __ Unwetter.",
+   "answer": "das",
+   "case": "accusative",
+   "gender": "neuter",
+   "preposition": "durch",
+   "noun": "Unwetter",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-38",
+   "sentence": "Der Streit entstand durch __ Krise.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "durch",
+   "noun": "Krise",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-39",
+   "sentence": "Die beiden haben sich durch __ Zufall kennengelernt.",
+   "answer": "den",
+   "case": "accusative",
+   "gender": "masculine",
+   "preposition": "durch",
+   "noun": "Zufall",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-40",
+   "sentence": "Durch __ neue System wird die Arbeit schneller.",
+   "answer": "das",
+   "case": "accusative",
+   "gender": "neuter",
+   "preposition": "durch",
+   "noun": "System",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-41",
+   "sentence": "Die Nachricht verbreitete sich durch __ Presse.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "durch",
+   "noun": "Presse",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-42",
+   "sentence": "Das Gespräch ging um __ Kündigung.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "um",
+   "noun": "Kündigung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-43",
+   "sentence": "Der Streit dreht sich um __ Mietvertrag.",
+   "answer": "den",
+   "case": "accusative",
+   "gender": "masculine",
+   "preposition": "um",
+   "noun": "Mietvertrag",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-44",
+   "sentence": "Es geht um __ Erfolg des Projekts.",
+   "answer": "den",
+   "case": "accusative",
+   "gender": "masculine",
+   "preposition": "um",
+   "noun": "Erfolg",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-45",
+   "sentence": "Die Zahl der Mitglieder wächst um __ Hälfte.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "um",
+   "noun": "Hälfte",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-46",
+   "sentence": "Die Diskussion geht um __ Ernährung in der Schule.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "um",
+   "noun": "Ernährung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-47",
+   "sentence": "Ich fahre mit __ Eisenbahn.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "mit",
+   "noun": "Eisenbahn",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-48",
+   "sentence": "Er spricht mit __ Anwalt über den Vertrag.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "mit",
+   "noun": "Anwalt",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-49",
+   "sentence": "Die Firma arbeitet mit __ Verlag zusammen.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "mit",
+   "noun": "Verlag",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-50",
+   "sentence": "Ich habe mit __ Handwerker einen Termin.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "mit",
+   "noun": "Handwerker",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-51",
+   "sentence": "Mit __ U-Bahn dauert es nur zehn Minuten.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "mit",
+   "noun": "U-Bahn",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-52",
+   "sentence": "Mit __ Ernährung beschäftigt sie sich intensiv.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "mit",
+   "noun": "Ernährung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-53",
+   "sentence": "Ich bin mit __ Lage zufrieden.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "mit",
+   "noun": "Lage",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-54",
+   "sentence": "Wir fahren mit __ Boot über den See.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "mit",
+   "noun": "Boot",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-55",
+   "sentence": "Der Computer ist mit __ Netzwerk verbunden.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "mit",
+   "noun": "Netzwerk",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-56",
+   "sentence": "Mit __ Visum darfst du einreisen.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "mit",
+   "noun": "Visum",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-57",
+   "sentence": "Der Arzt spricht mit __ Personal über die Änderung.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "mit",
+   "noun": "Personal",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-58",
+   "sentence": "Ich habe mich mit __ Werkzeug verletzt.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "mit",
+   "noun": "Werkzeug",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-59",
+   "sentence": "Wir sprechen mit __ Kandidaten über das Projekt.",
+   "answer": "den",
+   "case": "dative",
+   "gender": "plural",
+   "preposition": "mit",
+   "noun": "Kandidat",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-60",
+   "sentence": "Die Experten sprechen mit __ Zuschauern über den Film.",
+   "answer": "den",
+   "case": "dative",
+   "gender": "plural",
+   "preposition": "mit",
+   "noun": "Zuschauer",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-61",
+   "sentence": "Die Gemeinde arbeitet mit __ Bürgern zusammen.",
+   "answer": "den",
+   "case": "dative",
+   "gender": "plural",
+   "preposition": "mit",
+   "noun": "Bürger",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-62",
+   "sentence": "Er kommt mit __ Rad zur Arbeit.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "mit",
+   "noun": "Rad",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-63",
+   "sentence": "Mit __ Taschenmesser kann man viel reparieren.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "mit",
+   "noun": "Taschenmesser",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-64",
+   "sentence": "Das Problem entstand aus __ Krise.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "aus",
+   "noun": "Krise",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-65",
+   "sentence": "Sie kommt aus __ Region.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "aus",
+   "noun": "Region",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-66",
+   "sentence": "Der Tisch ist aus __ Metall.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "aus",
+   "noun": "Metall",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-67",
+   "sentence": "Die Jacke ist aus __ Leder.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "aus",
+   "noun": "Leder",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-68",
+   "sentence": "Die Nachricht stammt aus __ Botschaft.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "aus",
+   "noun": "Botschaft",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-69",
+   "sentence": "Das Projekt entstand aus __ Zusammenarbeit.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "aus",
+   "noun": "Zusammenarbeit",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-70",
+   "sentence": "Der Gewinn kommt aus __ Betrieb.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "aus",
+   "noun": "Betrieb",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-71",
+   "sentence": "Sie zog aus __ Gegend weg.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "aus",
+   "noun": "Gegend",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-72",
+   "sentence": "Die Idee entstand aus __ Seminar.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "aus",
+   "noun": "Seminar",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-73",
+   "sentence": "Die Energie kommt aus __ Kraftwerk.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "aus",
+   "noun": "Kraftwerk",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-74",
+   "sentence": "Bei __ Unwetter blieben alle zu Hause.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "bei",
+   "noun": "Unwetter",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-75",
+   "sentence": "Bei __ Versammlung ging es um die Krise.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "bei",
+   "noun": "Versammlung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-76",
+   "sentence": "Bei __ Seminar haben wir viel gelernt.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "bei",
+   "noun": "Seminar",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-77",
+   "sentence": "Bei __ Recherche habe ich neue Quellen gefunden.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "bei",
+   "noun": "Recherche",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-78",
+   "sentence": "Bei __ Betrieb ist die Stimmung gut.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "bei",
+   "noun": "Betrieb",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-79",
+   "sentence": "Bei __ Konflikt geht es um Geld.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "bei",
+   "noun": "Konflikt",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-80",
+   "sentence": "Bei __ Kündigung muss man die Frist beachten.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "bei",
+   "noun": "Kündigung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-81",
+   "sentence": "Bei __ Diskussion sind alle Meinungen erlaubt.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "bei",
+   "noun": "Diskussion",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-82",
+   "sentence": "Bei __ Hochwasser wurden viele Straßen gesperrt.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "bei",
+   "noun": "Hochwasser",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-83",
+   "sentence": "Bei __ Zuschauern kam die Show gut an.",
+   "answer": "den",
+   "case": "dative",
+   "gender": "plural",
+   "preposition": "bei",
+   "noun": "Zuschauer",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-84",
+   "sentence": "Bei __ Lärm kann man nicht schlafen.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "bei",
+   "noun": "Lärm",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-85",
+   "sentence": "Bei __ Entscheidung hilft die Erfahrung.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "bei",
+   "noun": "Entscheidung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-86",
+   "sentence": "Seit __ Krieg ist die Grenze geschlossen.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "seit",
+   "noun": "Krieg",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-87",
+   "sentence": "Seit __ Krise arbeitet er kürzer.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "seit",
+   "noun": "Krise",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-88",
+   "sentence": "Seit __ Unwetter ist die Straße gesperrt.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "seit",
+   "noun": "Unwetter",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-89",
+   "sentence": "Seit __ Entscheidung hat er nichts gesagt.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "seit",
+   "noun": "Entscheidung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-90",
+   "sentence": "Seit __ Seminar weiß ich mehr über das Thema.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "seit",
+   "noun": "Seminar",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-91",
+   "sentence": "Seit __ Reform gilt das neue Gesetz.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "seit",
+   "noun": "Reform",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-92",
+   "sentence": "Seit __ Abonnement liest er die Zeitung.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "seit",
+   "noun": "Abonnement",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-93",
+   "sentence": "Seit __ Anfang des Jahres haben wir mehr Kunden.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "seit",
+   "noun": "Anfang",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-94",
+   "sentence": "Seit __ Versammlung herrscht Streit im Betrieb.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "seit",
+   "noun": "Versammlung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-95",
+   "sentence": "Seit __ Lieferung ist das Regal voll.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "seit",
+   "noun": "Lieferung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-96",
+   "sentence": "Der Lärm kommt von __ Betrieb.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "von",
+   "noun": "Betrieb",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-97",
+   "sentence": "Ich komme gerade von __ Seminar.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "von",
+   "noun": "Seminar",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-98",
+   "sentence": "Der Vorschlag stammt von __ Handwerker.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "von",
+   "noun": "Handwerker",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-99",
+   "sentence": "Die Nachricht kommt von __ Regierung.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "von",
+   "noun": "Regierung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-100",
+   "sentence": "Der Brief kommt von __ Anwalt.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "von",
+   "noun": "Anwalt",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-101",
+   "sentence": "Von __ Betrag zieht die Firma zehn Prozent ab.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "von",
+   "noun": "Betrag",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-102",
+   "sentence": "Von __ Entscheidung hängt viel ab.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "von",
+   "noun": "Entscheidung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-103",
+   "sentence": "Von __ Urteil hängt viel ab.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "von",
+   "noun": "Urteil",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-104",
+   "sentence": "Von __ Versammlung kam keine Nachricht.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "von",
+   "noun": "Versammlung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-105",
+   "sentence": "Von __ Kandidaten erwarten wir viel.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "von",
+   "noun": "Kandidat",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-106",
+   "sentence": "Von __ Personal bekommt man Hilfe.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "von",
+   "noun": "Personal",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-107",
+   "sentence": "Von __ Zuschauern kam viel Applaus.",
+   "answer": "den",
+   "case": "dative",
+   "gender": "plural",
+   "preposition": "von",
+   "noun": "Zuschauer",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-108",
+   "sentence": "Von __ Grenze aus sieht man das Gebirge.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "von",
+   "noun": "Grenze",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-109",
+   "sentence": "Ich gehe zu __ Anwalt.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "zu",
+   "noun": "Anwalt",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-110",
+   "sentence": "Wir gehen zu __ Versammlung.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "zu",
+   "noun": "Versammlung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-111",
+   "sentence": "Das gehört zu __ Betrieb.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "zu",
+   "noun": "Betrieb",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-112",
+   "sentence": "Zu __ Seminar muss man sich anmelden.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "zu",
+   "noun": "Seminar",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-113",
+   "sentence": "Zu __ Konferenz sind alle eingeladen.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "zu",
+   "noun": "Konferenz",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-114",
+   "sentence": "Zu __ Entscheidung braucht man Zeit.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "zu",
+   "noun": "Entscheidung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-115",
+   "sentence": "Zu __ Erfolg braucht man Geduld.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "zu",
+   "noun": "Erfolg",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-116",
+   "sentence": "Zu __ Grenze sind es noch zwanzig Kilometer.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "zu",
+   "noun": "Grenze",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-117",
+   "sentence": "Zu __ Ernährung gehören viel Gemüse und Obst.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "zu",
+   "noun": "Ernährung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-118",
+   "sentence": "Zu __ Zuschauern spricht der Moderator.",
+   "answer": "den",
+   "case": "dative",
+   "gender": "plural",
+   "preposition": "zu",
+   "noun": "Zuschauer",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-119",
+   "sentence": "Zu __ Gesetzen gibt es viele Fragen.",
+   "answer": "den",
+   "case": "dative",
+   "gender": "plural",
+   "preposition": "zu",
+   "noun": "Gesetz",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-120",
+   "sentence": "Zu __ Zusammenarbeit gehört Vertrauen.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "zu",
+   "noun": "Zusammenarbeit",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-121",
+   "sentence": "Das Hotel liegt an __ Küste.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "an",
+   "noun": "Küste",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-122",
+   "sentence": "Ich warte an __ Grenze.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "an",
+   "noun": "Grenze",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-123",
+   "sentence": "Das Plakat hängt an __ Mauer.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "an",
+   "noun": "Mauer",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-124",
+   "sentence": "An __ Botschaft arbeitet sie als Übersetzerin.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "an",
+   "noun": "Botschaft",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-125",
+   "sentence": "Ich denke oft an __ Jugend.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "an",
+   "noun": "Jugend",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-126",
+   "sentence": "Er glaubt an __ Erfolg des Projekts.",
+   "answer": "den",
+   "case": "accusative",
+   "gender": "masculine",
+   "preposition": "an",
+   "noun": "Erfolg",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-127",
+   "sentence": "Wir schreiben an __ Verwaltung.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "an",
+   "noun": "Verwaltung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-128",
+   "sentence": "Ich erinnere mich an __ Versammlung.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "an",
+   "noun": "Versammlung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-129",
+   "sentence": "An __ Seminar nehmen dreißig Personen teil.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "an",
+   "noun": "Seminar",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-130",
+   "sentence": "An __ Institut arbeitet sie als Forscherin.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "an",
+   "noun": "Institut",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-131",
+   "sentence": "Der Lehrer steht auf __ Bühne.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "auf",
+   "noun": "Bühne",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-132",
+   "sentence": "Ich warte auf __ Entscheidung der Firma.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "auf",
+   "noun": "Entscheidung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-133",
+   "sentence": "Wir freuen uns auf __ Urlaubstag.",
+   "answer": "den",
+   "case": "accusative",
+   "gender": "masculine",
+   "preposition": "auf",
+   "noun": "Urlaubstag",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-134",
+   "sentence": "Die Kinder freuen sich auf __ Abenteuer.",
+   "answer": "das",
+   "case": "accusative",
+   "gender": "neuter",
+   "preposition": "auf",
+   "noun": "Abenteuer",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-135",
+   "sentence": "Ich achte auf __ Ernährung.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "auf",
+   "noun": "Ernährung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-136",
+   "sentence": "Auf __ Konferenz geht es um das neue Gesetz.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "auf",
+   "noun": "Konferenz",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-137",
+   "sentence": "Auf __ Seminar haben wir viel diskutiert.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "auf",
+   "noun": "Seminar",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-138",
+   "sentence": "Die Antwort steht auf __ Quittung.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "auf",
+   "noun": "Quittung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-139",
+   "sentence": "Ich hoffe auf __ Erfolg.",
+   "answer": "den",
+   "case": "accusative",
+   "gender": "masculine",
+   "preposition": "auf",
+   "noun": "Erfolg",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-140",
+   "sentence": "Die Katze schläft auf __ Kissen.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "auf",
+   "noun": "Kissen",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-141",
+   "sentence": "Ich wohne in __ Region.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "in",
+   "noun": "Region",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-142",
+   "sentence": "Sie arbeitet in __ Verwaltung.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "in",
+   "noun": "Verwaltung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-143",
+   "sentence": "Die Lösung liegt in __ Zusammenarbeit.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "in",
+   "noun": "Zusammenarbeit",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-144",
+   "sentence": "In __ Saison sind die Preise hoch.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "in",
+   "noun": "Saison",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-145",
+   "sentence": "In __ Gebiet leben viele Familien.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "in",
+   "noun": "Gebiet",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-146",
+   "sentence": "In __ Zeitraum gab es keine Probleme.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "in",
+   "noun": "Zeitraum",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-147",
+   "sentence": "In __ Krise verlieren viele Menschen ihre Arbeit.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "in",
+   "noun": "Krise",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-148",
+   "sentence": "Wir fahren in __ Gebirge.",
+   "answer": "das",
+   "case": "accusative",
+   "gender": "neuter",
+   "preposition": "in",
+   "noun": "Gebirge",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-149",
+   "sentence": "Er steigt in __ Boot.",
+   "answer": "das",
+   "case": "accusative",
+   "gender": "neuter",
+   "preposition": "in",
+   "noun": "Boot",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-150",
+   "sentence": "Ich gehe in __ Verwaltung.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "in",
+   "noun": "Verwaltung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-151",
+   "sentence": "Die Bank liegt neben __ Verlag.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "neben",
+   "noun": "Verlag",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-152",
+   "sentence": "Sie sitzt neben __ Kandidaten.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "neben",
+   "noun": "Kandidat",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-153",
+   "sentence": "Die Kinder spielen neben __ Bühne.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "neben",
+   "noun": "Bühne",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-154",
+   "sentence": "Stell den Stuhl neben __ Kasten.",
+   "answer": "den",
+   "case": "accusative",
+   "gender": "masculine",
+   "preposition": "neben",
+   "noun": "Kasten",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-155",
+   "sentence": "Neben __ Boot steht ein Fahrrad.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "neben",
+   "noun": "Boot",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-156",
+   "sentence": "Das Plakat hängt über __ Buffet.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "über",
+   "noun": "Buffet",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-157",
+   "sentence": "Wir sprechen über __ Entscheidung.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "über",
+   "noun": "Entscheidung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-158",
+   "sentence": "Wir diskutieren über __ Reform.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "über",
+   "noun": "Reform",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-159",
+   "sentence": "Der Artikel berichtet über __ Konferenz.",
+   "answer": "die",
+   "case": "accusative",
+   "gender": "feminine",
+   "preposition": "über",
+   "noun": "Konferenz",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-160",
+   "sentence": "Der Himmel über __ Küste ist blau.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "über",
+   "noun": "Küste",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-161",
+   "sentence": "Die Kinder spielen unter __ Dach.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "unter",
+   "noun": "Dach",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-162",
+   "sentence": "Unter __ Zuschauern war auch ein Kritiker.",
+   "answer": "den",
+   "case": "dative",
+   "gender": "plural",
+   "preposition": "unter",
+   "noun": "Zuschauer",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-163",
+   "sentence": "Unter __ Regierung wurde das Gesetz geändert.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "unter",
+   "noun": "Regierung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-164",
+   "sentence": "Die Firma leidet unter __ Krise.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "unter",
+   "noun": "Krise",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-165",
+   "sentence": "Das Bild liegt unter __ Kissen.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "unter",
+   "noun": "Kissen",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-166",
+   "sentence": "Vor __ Betrieb parken viele Autos.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "vor",
+   "noun": "Betrieb",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-167",
+   "sentence": "Vor __ Versammlung sprach der Chef.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "vor",
+   "noun": "Versammlung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-168",
+   "sentence": "Vor __ Gesetz sind alle gleich.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "vor",
+   "noun": "Gesetz",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-169",
+   "sentence": "Ich habe Angst vor __ Krise.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "vor",
+   "noun": "Krise",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-170",
+   "sentence": "Vor __ Seminar gab es Kaffee.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "vor",
+   "noun": "Seminar",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-171",
+   "sentence": "Vor __ Bühne standen viele Zuschauer.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "vor",
+   "noun": "Bühne",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-172",
+   "sentence": "Sie schützt sich vor __ Hitze.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "vor",
+   "noun": "Hitze",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-173",
+   "sentence": "Hinter __ Verlag gibt es einen Parkplatz.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "hinter",
+   "noun": "Verlag",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-174",
+   "sentence": "Die Bürger stehen hinter __ Entscheidung.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "hinter",
+   "noun": "Entscheidung",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-175",
+   "sentence": "Er versteckt sich hinter __ Mauer.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "hinter",
+   "noun": "Mauer",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-176",
+   "sentence": "Die Sonne geht hinter __ Gebirge unter.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "hinter",
+   "noun": "Gebirge",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-177",
+   "sentence": "Hinter __ Zuschauern saß der Fotograf.",
+   "answer": "den",
+   "case": "dative",
+   "gender": "plural",
+   "preposition": "hinter",
+   "noun": "Zuschauer",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-178",
+   "sentence": "Der Ball rollt hinter __ Boot.",
+   "answer": "das",
+   "case": "accusative",
+   "gender": "neuter",
+   "preposition": "hinter",
+   "noun": "Boot",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-179",
+   "sentence": "Der Konflikt zwischen __ Kandidaten ist deutlich.",
+   "answer": "den",
+   "case": "dative",
+   "gender": "plural",
+   "preposition": "zwischen",
+   "noun": "Kandidat",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-180",
+   "sentence": "Zwischen __ Seminar und der Versammlung gibt es eine Pause.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "neuter",
+   "preposition": "zwischen",
+   "noun": "Seminar",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-181",
+   "sentence": "Zwischen __ Region und der Küste fährt ein Bus.",
+   "answer": "der",
+   "case": "dative",
+   "gender": "feminine",
+   "preposition": "zwischen",
+   "noun": "Region",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-182",
+   "sentence": "Zwischen __ Betrieb und der Stadt gibt es Streit.",
+   "answer": "dem",
+   "case": "dative",
+   "gender": "masculine",
+   "preposition": "zwischen",
+   "noun": "Betrieb",
+   "source": "curated"
+  },
+  {
+   "id": "decl-prep-curated-183",
+   "sentence": "Sie sitzen zwischen __ Zuschauern.",
+   "answer": "den",
+   "case": "dative",
+   "gender": "plural",
+   "preposition": "zwischen",
+   "noun": "Zuschauer",
+   "source": "curated"
+  }
+ ]
+}
