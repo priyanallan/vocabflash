@@ -87,6 +87,51 @@ class QueueTest {
     }
 
     @Test
+    fun reviewCardsAreCappedByTheDailyReviewAllowance() {
+        val due = (1..150).map { card("d$it") }
+        val info = due.associateWith { QueueInfo(reps = 2, due = 0) }
+        val queue = buildStudyQueue(
+            cards = due,
+            infoOf = { info.getValue(it) },
+            now = 1_000,
+            maxReviewsPerDay = 120,
+            reviewsDoneToday = 20,
+        )
+        assertEquals(100, queue.due.size)
+        assertEquals(100, queue.all.size)
+    }
+
+    @Test
+    fun configuredNewAndReviewLimitsAreBothHonoured() {
+        val due = (1..150).map { card("d$it") }
+        val fresh = (1..80).map { card("n$it") }
+        val info = due.associateWith { QueueInfo(reps = 2, due = 0) }
+        val queue = buildStudyQueue(
+            cards = due + fresh,
+            infoOf = { info[it] ?: QueueInfo.New },
+            now = 1_000,
+            newPerDay = 50,
+            newIntroducedToday = 0,
+            maxReviewsPerDay = 120,
+            reviewsDoneToday = 0,
+        )
+        assertEquals(120, queue.due.size)
+        assertEquals(50, queue.new.size)
+    }
+
+    @Test
+    fun reviewAllowanceDefaultsToTwoHundred() {
+        assertEquals(200, DEFAULT_REVIEWS_PER_DAY)
+    }
+
+    @Test
+    fun quizLimitKeysExistForEveryQuizModeOnly() {
+        assertEquals(SETTING_QUIZ_LIMIT_GENDER, StudyMode.GenderDrill.quizLimitKey())
+        assertEquals(null, StudyMode.Recognition.quizLimitKey())
+        assertEquals(null, StudyMode.Production.quizLimitKey())
+    }
+
+    @Test
     fun dayKeyIsIsoDateAndRollsAtLocalMidnight() {
         val midnight = LocalDate(2026, 10, 7).atStartOfDayIn(TimeZone.UTC).toEpochMilliseconds()
         assertEquals("2026-10-07", localDayKey(midnight, TimeZone.UTC))

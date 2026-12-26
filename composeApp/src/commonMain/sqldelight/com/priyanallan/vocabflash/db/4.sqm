@@ -1,0 +1,2 @@
+-- Migration 4 → 5: daily review-card counter for the max reviews/day setting (D80).
+ALTER TABLE daily_stats ADD COLUMN reviews_done INTEGER NOT NULL DEFAULT 0;

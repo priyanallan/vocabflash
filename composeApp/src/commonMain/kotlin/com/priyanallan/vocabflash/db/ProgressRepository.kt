@@ -4,11 +4,15 @@ import app.cash.sqldelight.db.SqlDriver
 import com.priyanallan.vocabflash.domain.CardProgress
 import com.priyanallan.vocabflash.domain.CardState
 import com.priyanallan.vocabflash.domain.DEFAULT_NEW_PER_DAY
+import com.priyanallan.vocabflash.domain.DEFAULT_QUIZ_QUESTIONS
+import com.priyanallan.vocabflash.domain.DEFAULT_REVIEWS_PER_DAY
 import com.priyanallan.vocabflash.domain.Level
+import com.priyanallan.vocabflash.domain.Rating
+import com.priyanallan.vocabflash.domain.ReviewEvent
 import com.priyanallan.vocabflash.domain.SETTING_ENABLED_LEVELS
-import com.priyanallan.vocabflash.domain.SETTING_HANDSFREE
 import com.priyanallan.vocabflash.domain.SETTING_MAX_LEVEL
 import com.priyanallan.vocabflash.domain.SETTING_NEW_PER_DAY
+import com.priyanallan.vocabflash.domain.SETTING_REVIEWS_PER_DAY
 import com.priyanallan.vocabflash.domain.ScheduleState
 import com.priyanallan.vocabflash.domain.StudyMode
 import com.priyanallan.vocabflash.domain.SupportedLevels
@@ -97,13 +101,47 @@ class ProgressRepository(driver: SqlDriver) {
         )
     }
 
+    // ── Review log (D79) ────────────────────────────────────────────────────────
+
+    /** Records one rated Card encounter and returns its row id. */
+    fun recordReview(entryId: String, mode: String, rating: Rating, reviewedAt: Long): Long =
+        queries.transactionWithResult {
+            queries.insertReviewLog(entryId, mode, rating.name, reviewedAt)
+            queries.lastReviewLogId().executeAsOne()
+        }
+
+    /** Changes the rating of an encounter already logged in this session (D52 re-rating). */
+    fun updateReviewRating(id: Long, rating: Rating) {
+        queries.updateReviewLogRating(rating.name, id)
+    }
+
+    /** Every logged review, oldest first. */
+    fun reviews(): List<ReviewEvent> = queries.selectAllReviews().executeAsList().map { row ->
+        ReviewEvent(
+            id = row.id,
+            entryId = row.entry_id,
+            mode = runCatching { StudyMode.valueOf(row.mode) }.getOrDefault(StudyMode.Recognition),
+            rating = runCatching { Rating.valueOf(row.rating) }.getOrDefault(Rating.Good),
+            reviewedAt = row.reviewed_at,
+        )
+    }
+
     // ── Daily new-Card allowance (D14) ──────────────────────────────────────────
 
     /** New Cards introduced on [day] (`YYYY-MM-DD`, local midnight boundary). */
     fun newIntroduced(day: String): Int = queries.selectDailyNew(day).executeAsOneOrNull()?.toInt() ?: 0
 
     fun setNewIntroduced(day: String, count: Int) {
-        queries.upsertDailyNew(day, count.toLong())
+        queries.insertDailyRow(day)
+        queries.updateDailyNew(count.toLong(), day)
+    }
+
+    /** Review Cards (non-new) rated on [day]. */
+    fun reviewsDone(day: String): Int = queries.selectDailyReviews(day).executeAsOneOrNull()?.toInt() ?: 0
+
+    fun setReviewsDone(day: String, count: Int) {
+        queries.insertDailyRow(day)
+        queries.updateDailyReviews(count.toLong(), day)
     }
 
     // ── Settings ───────────────────────────────────────────────────────────────
@@ -120,6 +158,20 @@ class ProgressRepository(driver: SqlDriver) {
             ?: DEFAULT_NEW_PER_DAY
 
     fun setNewPerDay(count: Int) = setSetting(SETTING_NEW_PER_DAY, count.toString())
+
+    /** Maximum review (non-new) Cards per day (D80). */
+    fun maxReviewsPerDay(): Int =
+        getSetting(SETTING_REVIEWS_PER_DAY, DEFAULT_REVIEWS_PER_DAY.toString()).toIntOrNull()
+            ?: DEFAULT_REVIEWS_PER_DAY
+
+    fun setMaxReviewsPerDay(count: Int) = setSetting(SETTING_REVIEWS_PER_DAY, count.toString())
+
+    /** Configured question limit for a quiz deck setting [key], defaulting to 25. */
+    fun quizLimit(key: String): Int =
+        getSetting(key, DEFAULT_QUIZ_QUESTIONS.toString()).toIntOrNull()?.coerceAtLeast(1)
+            ?: DEFAULT_QUIZ_QUESTIONS
+
+    fun setQuizLimit(key: String, count: Int) = setSetting(key, count.coerceAtLeast(1).toString())
 
     /** Levels the learner has enabled (D39). Defaults to every supported level. */
     fun enabledLevels(): Set<Level> {
@@ -151,9 +203,4 @@ class ProgressRepository(driver: SqlDriver) {
     }
 
     fun setMaxLevel(level: Level) = setSetting(SETTING_MAX_LEVEL, level.code)
-
-    /** Handsfree playback (D69): the session runs unattended in the Study screen. */
-    fun handsfree(): Boolean = getSetting(SETTING_HANDSFREE, "0") == "1"
-
-    fun setHandsfree(on: Boolean) = setSetting(SETTING_HANDSFREE, if (on) "1" else "0")
 }

@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import com.priyanallan.vocabflash.domain.Entry
+import com.priyanallan.vocabflash.domain.readablePronunciation
 
 /**
  * A small modal shown when a related word is tapped: its translation, a **More** button for the
@@ -82,10 +83,10 @@ fun RelatedWordPeek(
                     entry.translations.joinToString(", ").ifBlank { "—" },
                     style = MaterialTheme.typography.bodyLarge,
                 )
-                entry.ipa?.let {
+                entry.readablePronunciation()?.let {
                     Text(
                         "/$it/",
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.alpha(0.65f),
                     )
                 }

@@ -1,0 +1,10 @@
+-- Migration 3 → 4: review log for streak, activity and accuracy (D79).
+CREATE TABLE review_log (
+  id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+  entry_id TEXT NOT NULL,
+  mode TEXT NOT NULL,
+  rating TEXT NOT NULL,
+  reviewed_at INTEGER NOT NULL
+);
+
+CREATE INDEX review_log_reviewed_at ON review_log(reviewed_at);

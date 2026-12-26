@@ -24,6 +24,12 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<!-- Expose the app's Documents folder (incl. Documents/VocabFlash/) in the
+	     Files app so flagged-card reports can be shared directly. -->
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
 	<!-- Must stay false: Compose Multiplatform handles touches, not indirect
 	     pointer events. With true, mouse/trackpad clicks in the Simulator arrive
 	     as pointer/hover events and the UI appears unresponsive. -->

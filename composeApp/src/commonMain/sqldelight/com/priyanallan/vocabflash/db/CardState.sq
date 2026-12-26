@@ -14,10 +14,11 @@ CREATE TABLE card_state (
   PRIMARY KEY (entry_id, mode)
 );
 
--- Per-day counters (D14): how many new Cards were introduced today.
+-- Per-day counters (D14/D80): new Cards introduced and review Cards rated today.
 CREATE TABLE daily_stats (
   day TEXT NOT NULL PRIMARY KEY,
-  new_introduced INTEGER NOT NULL DEFAULT 0
+  new_introduced INTEGER NOT NULL DEFAULT 0,
+  reviews_done INTEGER NOT NULL DEFAULT 0
 );
 
 -- Small key/value store for learner settings.
@@ -25,6 +26,19 @@ CREATE TABLE settings (
   key TEXT NOT NULL PRIMARY KEY,
   value TEXT NOT NULL
 );
+
+-- One row per rated Card encounter (D79): powers the streak, 14-day activity
+-- chart and accuracy on My Progress. In-session rating changes update the row
+-- instead of inserting a second one.
+CREATE TABLE review_log (
+  id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+  entry_id TEXT NOT NULL,
+  mode TEXT NOT NULL,
+  rating TEXT NOT NULL,
+  reviewed_at INTEGER NOT NULL
+);
+
+CREATE INDEX review_log_reviewed_at ON review_log(reviewed_at);
 
 selectAll:
 SELECT * FROM card_state;
@@ -64,14 +78,35 @@ UPDATE card_state SET flagged = 1 WHERE entry_id = ? AND mode = ?;
 unflagCard:
 UPDATE card_state SET flagged = 0 WHERE entry_id = ? AND mode = ?;
 
+insertDailyRow:
+INSERT OR IGNORE INTO daily_stats(day, new_introduced, reviews_done) VALUES (?, 0, 0);
+
 selectDailyNew:
 SELECT new_introduced FROM daily_stats WHERE day = ?;
 
-upsertDailyNew:
-INSERT OR REPLACE INTO daily_stats(day, new_introduced) VALUES (?, ?);
+selectDailyReviews:
+SELECT reviews_done FROM daily_stats WHERE day = ?;
+
+updateDailyNew:
+UPDATE daily_stats SET new_introduced = ? WHERE day = ?;
+
+updateDailyReviews:
+UPDATE daily_stats SET reviews_done = ? WHERE day = ?;
 
 getSetting:
 SELECT value FROM settings WHERE key = ?;
 
 putSetting:
 INSERT OR REPLACE INTO settings(key, value) VALUES (?, ?);
+
+insertReviewLog:
+INSERT INTO review_log(entry_id, mode, rating, reviewed_at) VALUES (?, ?, ?, ?);
+
+updateReviewLogRating:
+UPDATE review_log SET rating = ? WHERE id = ?;
+
+lastReviewLogId:
+SELECT last_insert_rowid();
+
+selectAllReviews:
+SELECT * FROM review_log ORDER BY reviewed_at;

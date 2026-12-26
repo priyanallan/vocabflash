@@ -10,6 +10,8 @@ import com.priyanallan.vocabflash.domain.Level
 import com.priyanallan.vocabflash.resources.Res
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 
@@ -82,7 +84,9 @@ sealed interface GrammarBlockDto {
 @OptIn(ExperimentalResourceApi::class)
 suspend fun loadBundledGrammar(): GrammarContent = runCatching {
     val text = Res.readBytes(GRAMMAR_PATH).decodeToString()
-    grammarJson.decodeFromString<GrammarFileDto>(text).toDomain()
+    withContext(Dispatchers.Default) {
+        grammarJson.decodeFromString<GrammarFileDto>(text).toDomain()
+    }
 }.getOrElse { GrammarContent() }
 
 internal fun GrammarFileDto.toDomain(): GrammarContent = GrammarContent(

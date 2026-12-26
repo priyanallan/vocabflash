@@ -17,7 +17,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
@@ -25,6 +25,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -42,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -52,6 +54,7 @@ import androidx.compose.ui.unit.sp
 import com.priyanallan.vocabflash.db.ProgressRepository
 import com.priyanallan.vocabflash.debugLog
 import com.priyanallan.vocabflash.domain.DEFAULT_NEW_PER_DAY
+import com.priyanallan.vocabflash.domain.DEFAULT_REVIEWS_PER_DAY
 import com.priyanallan.vocabflash.domain.Entry
 import com.priyanallan.vocabflash.domain.Fsrs
 import com.priyanallan.vocabflash.domain.QueueInfo
@@ -61,7 +64,12 @@ import com.priyanallan.vocabflash.domain.StudyCard
 import com.priyanallan.vocabflash.domain.StudyMode
 import com.priyanallan.vocabflash.domain.buildStudyQueue
 import com.priyanallan.vocabflash.domain.localDayKey
+import com.priyanallan.vocabflash.domain.readablePronunciation
 import com.priyanallan.vocabflash.domain.spaceOut
+import com.priyanallan.vocabflash.flags.DEFAULT_FLAG_COMMENT
+import com.priyanallan.vocabflash.flags.FlaggedCard
+import com.priyanallan.vocabflash.flags.rememberFlagStore
+import com.priyanallan.vocabflash.platform.KeepScreenOn
 import com.priyanallan.vocabflash.theme.ratingColor
 import com.priyanallan.vocabflash.tts.SpeechLanguage
 import com.priyanallan.vocabflash.tts.rememberSpeech
@@ -101,7 +109,6 @@ fun StudyScreen(
     repository: ProgressRepository?,
     applyDailyLimit: Boolean = true,
     lookupEntry: (String) -> Entry? = { null },
-    handsfree: Boolean = false,
     onDone: () -> Unit,
 ) {
     val speech = rememberSpeech()
@@ -109,16 +116,18 @@ fun StudyScreen(
     val now = remember { Clock.System.now().toEpochMilliseconds() }
     val day = remember(now) { localDayKey(now) }
     val newPerDay = remember(repository) { repository?.newPerDay() ?: DEFAULT_NEW_PER_DAY }
+    val maxReviewsPerDay = remember(repository) { repository?.maxReviewsPerDay() ?: DEFAULT_REVIEWS_PER_DAY }
     val introducedToday = remember(repository, day) { repository?.newIntroduced(day) ?: 0 }
+    val reviewsDoneToday = remember(repository, day) { repository?.reviewsDone(day) ?: 0 }
 
     val scheduleByCard = remember(cards) {
         cards.associateWith { repository?.load(it.entry.id, it.mode.name) ?: ScheduleState() }
     }
 
-    // D14 daily queue, then D49 spacing so an Entry's modes are never adjacent.
+    // D14/D80 daily queue, then D49 spacing so an Entry's modes are never adjacent.
     // Keys include the limits: changing the daily allowance must rebuild the queue.
     data class BuiltSession(val cards: List<StudyCard>, val dueCount: Int, val newCount: Int)
-    val built = remember(cards, applyDailyLimit, now, newPerDay, introducedToday) {
+    val built = remember(cards, applyDailyLimit, now, newPerDay, introducedToday, maxReviewsPerDay, reviewsDoneToday) {
         // Randomise the presentation order so a session does not always start with "aber".
         val shuffled = cards.shuffled()
         val queue = buildStudyQueue(
@@ -129,6 +138,8 @@ fun StudyScreen(
             now = now,
             newPerDay = newPerDay,
             newIntroducedToday = introducedToday,
+            maxReviewsPerDay = maxReviewsPerDay,
+            reviewsDoneToday = reviewsDoneToday,
         )
         BuiltSession(
             cards = if (applyDailyLimit) spaceOut(queue.all) else spaceOut(shuffled),
@@ -136,10 +147,13 @@ fun StudyScreen(
             newCount = queue.new.size,
         )
     }
-    val session = built.cards
-    // Due/new split, shown under the bar so the session size is never a mystery (due Reviews are
-    // uncapped by design — D14 — only new Cards obey the daily allowance).
-    val sessionSplit = if (applyDailyLimit) built.dueCount to built.newCount else null
+    // Handsfree mode ignores the daily new/review quotas and plays through all vocabulary
+    // cards in the deck (D80). Once Play is pressed the wide session stays for this screen.
+    val fullSession = remember(cards) { spaceOut(cards.shuffled()) }
+    var handsfreeFull by remember { mutableStateOf(false) }
+    val session = if (handsfreeFull) fullSession else built.cards
+    // Due/new split, shown under the bar so the session size is never a mystery.
+    val sessionSplit = if (applyDailyLimit && !handsfreeFull) built.dueCount to built.newCount else null
 
     if (session.isEmpty()) {
         Column(Modifier.fillMaxSize().padding(20.dp)) {
@@ -155,13 +169,21 @@ fun StudyScreen(
     var index by remember(session) { mutableIntStateOf(0) }
     var revealed by remember(session) { mutableStateOf(false) }
     var newToday by remember(session) { mutableIntStateOf(introducedToday) }
+    var reviewsToday by remember(session) { mutableIntStateOf(reviewsDoneToday) }
     var direction by remember(session) { mutableStateOf(Direction.DeToEn) }
 
     // Pre-rating state per Card, so a changed rating is always derived from the original (D52).
-    val baseStates = remember(session) { session.map { scheduleByCard[it] ?: ScheduleState() } }
+    // Loaded fresh per session so a session switch (handsfree) uses the latest persisted state.
+    val baseStates = remember(session) {
+        session.map { card -> repository?.load(card.entry.id, card.mode.name) ?: ScheduleState() }
+    }
     val ratings = remember(session) { mutableStateListOf<Rating?>().apply { repeat(session.size) { add(null) } } }
     val currentStates = remember(session) { mutableStateListOf<ScheduleState>().apply { addAll(baseStates) } }
     val countedNew = remember(session) { mutableStateListOf<Boolean>().apply { repeat(session.size) { add(false) } } }
+    val countedReview = remember(session) { mutableStateListOf<Boolean>().apply { repeat(session.size) { add(false) } } }
+    // Review-log row per Card encounter (D79): re-rating a Card updates the row instead of
+    // adding a second review, so activity and accuracy reflect the final choice.
+    val reviewLogIds = remember(session) { MutableList<Long?>(session.size) { null } }
 
     var revealedReset by remember(session) { mutableIntStateOf(0) }
 
@@ -175,6 +197,8 @@ fun StudyScreen(
 
     val isQuiz = card.mode == StudyMode.GenderDrill
     var chosen by remember(index) { mutableStateOf<String?>(null) }
+    val flagStore = rememberFlagStore()
+    var flagTarget by remember { mutableStateOf<Entry?>(null) }
 
     // Word Details (D51): a stack of visited sheets. Opening a related word's sheet pushes;
     // × pops back to the previous sheet, and only the last × returns to the cards.
@@ -185,13 +209,19 @@ fun StudyScreen(
     // D53: progress reflects position; the counter shows the position like the video (1/5).
     val unrated = ratings.count { it == null }
 
-    // ── Handsfree (D69) ─────────────────────────────────────────────────────────
-    var handsfreeRunning by remember { mutableStateOf(handsfree && !isQuiz) }
+    // ── Handsfree (D69/D80): started from the Play/Pause chip on the card ────────
+    var handsfreeRunning by remember { mutableStateOf(false) }
+    KeepScreenOn(handsfreeRunning)
     fun cancelHandsfree() {
         if (handsfreeRunning) {
             handsfreeRunning = false
             speech.stop()
         }
+    }
+    fun startHandsfree() {
+        if (isQuiz) return
+        if (applyDailyLimit) handsfreeFull = true
+        handsfreeRunning = true
     }
 
     val justRated = remember { mutableStateOf(false) }
@@ -208,12 +238,25 @@ fun StudyScreen(
         }
     }
 
-    if (unrated == 0) {
-        SessionDone(sessionSize = session.size, onDone = onDone)
+    // On the quiz a picked answer is rated immediately (right → Good, wrong → Again) but the
+    // card stays put until "Next card" is pressed so the feedback can be read at leisure (D77).
+    var finished by remember(session) { mutableStateOf(false) }
+    val quizHoldingFeedback = isQuiz && chosen != null && ratings[index] != null && !finished
+    if (unrated == 0 && !quizHoldingFeedback) {
+        if (isQuiz) {
+            QuizSummaryScreen(
+                title = "Der Die Das",
+                correct = ratings.count { it != null && it != Rating.Again },
+                wrong = ratings.count { it == Rating.Again },
+                onDone = onDone,
+            )
+        } else {
+            SessionDone(sessionSize = session.size, onDone = onDone)
+        }
         return
     }
 
-    val submit: (Rating) -> Unit = { rating ->
+    fun applyRating(rating: Rating, advance: Boolean) {
         cancelHandsfree()
         val base = baseStates[index]
         val baseElapsed = base.lastReview
@@ -224,14 +267,26 @@ fun StudyScreen(
 
         currentStates[index] = stored
         ratings[index] = rating
-        // First-ever review of this Card counts against today's new-Card allowance (D14).
-        if (base.reps == 0 && !countedNew[index] && repository != null) {
+        // Daily quotas (D14/D80) are for the vocabulary Study session only: quizzes,
+        // Review Deck and handsfree must not eat into the new/review allowance.
+        if (applyDailyLimit && base.reps == 0 && !countedNew[index] && repository != null) {
             countedNew[index] = true
-            newToday += 1
+            newToday = repository.newIntroduced(day) + 1
             repository.setNewIntroduced(day, newToday)
+        }
+        if (applyDailyLimit && base.reps > 0 && !countedReview[index] && repository != null) {
+            countedReview[index] = true
+            reviewsToday = repository.reviewsDone(day) + 1
+            repository.setReviewsDone(day, reviewsToday)
         }
         repository?.let { repo ->
             repo.save(entry.id, card.mode.name, stored)
+            val logId = reviewLogIds[index]
+            if (logId == null) {
+                reviewLogIds[index] = repo.recordReview(entry.id, card.mode.name, rating, nowMs)
+            } else {
+                repo.updateReviewRating(logId, rating)
+            }
             when (rating) {
                 Rating.Again -> repo.setFlagged(entry.id, card.mode.name, true)
                 Rating.Good, Rating.Easy -> repo.setFlagged(entry.id, card.mode.name, false)
@@ -241,11 +296,14 @@ fun StudyScreen(
         justRated.value = true
         revealed = false
         revealedReset += 1
-        // Advance to the next Card that is still unrated (if any).
-        val nextUnrated = session.indices.firstOrNull { it > index && ratings[it] == null }
-            ?: session.indices.firstOrNull { ratings[it] == null }
-        if (nextUnrated != null) index = nextUnrated
+        if (advance) {
+            // Advance to the next Card that is still unrated (if any).
+            val nextUnrated = session.indices.firstOrNull { it > index && ratings[it] == null }
+                ?: session.indices.firstOrNull { ratings[it] == null }
+            if (nextUnrated != null) index = nextUnrated
+        }
     }
+    val submit: (Rating) -> Unit = { rating -> applyRating(rating, advance = true) }
 
     var dragX by remember { mutableFloatStateOf(0f) }
     val settle = remember { Animatable(0f) }
@@ -277,20 +335,28 @@ fun StudyScreen(
         }
     }
 
+    // Quizzes (der/die/das) skip the rating pills (D77): the pick is rated at once — right →
+    // Good, wrong → Again — but the card does NOT advance on its own; the user reads the
+    // feedback and presses "Next card".
+    LaunchedEffect(chosen, index) {
+        if (isQuiz && chosen != null && ratings[index] == null) {
+            applyRating(if (chosen == entry.article) Rating.Good else Rating.Again, advance = false)
+        }
+    }
+
     // Handsfree loop (D69): question ×2 → flip → answer ×2 → pause → next card.
-    // A repeated sentence inside ONE utterance ("Haus. Haus.") reads the pause naturally.
-    LaunchedEffect(handsfreeRunning, index, direction) {
+    // Each repetition is its own utterance with a 1-second gap between the two
+    // (a single "Haus. Haus." utterance leaves the pause to the TTS voice).
+    LaunchedEffect(handsfreeRunning, index, direction, session) {
         if (!handsfreeRunning || isQuiz) return@LaunchedEffect
         suspend fun speakTwice(text: String, language: SpeechLanguage) {
             if (text.isBlank()) return
-            // Two separate utterances with a 1s gap between repetitions (D69) — clearer than
-            // packing "text. text." into one utterance, and cancellable between the two.
             repeat(2) { attempt ->
-                if (attempt > 0) delay(1_000)
                 suspendCancellableCoroutine { cont ->
                     speech.speak(text, language) { cont.resume(Unit) }
                     cont.invokeOnCancellation { speech.stop() }
                 }
+                if (attempt == 0) delay(1000) // voice-repetition gap
             }
         }
         delay(400)
@@ -360,17 +426,19 @@ fun StudyScreen(
         )
         sessionSplit?.let { (due, new) ->
             Text(
-                "$due due · $new new — the daily limit applies to new cards only",
+                "$due due · $new new — daily limits: $newPerDay new · $maxReviewsPerDay reviews",
                 style = MaterialTheme.typography.labelSmall,
                 modifier = Modifier.alpha(0.55f).padding(top = 2.dp),
+                textAlign = TextAlign.Center,
             )
         }
-        if (handsfreeRunning) {
+        if (handsfreeFull) {
             Text(
-                "Handsfree — tap anywhere to take back control",
+                "Handsfree — all vocabulary, daily limits ignored",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(top = 2.dp),
+                textAlign = TextAlign.Center,
             )
         }
 
@@ -387,7 +455,7 @@ fun StudyScreen(
                 }
                 // Gestures live here too — NOT on the rotated card: a rotated node receives
                 // mirrored X deltas, so a left-swipe read as a right-swipe once flipped.
-                .pointerInput(session) {
+                .pointerInput(session, isQuiz) {
                     detectHorizontalDragGestures(
                         onDragStart = { cancelHandsfree() },
                         onDragEnd = {
@@ -396,7 +464,8 @@ fun StudyScreen(
                             when {
                                 travelled <= -SWIPE_PX && index < session.size - 1 ->
                                     slideTo(index + 1, directionSlide = -1f)
-                                travelled >= SWIPE_PX && index > 0 ->
+                                // Quizzes never navigate backwards (D80): no going back to re-answer.
+                                !isQuiz && travelled >= SWIPE_PX && index > 0 ->
                                     slideTo(index - 1, directionSlide = 1f)
                                 else -> scope.launch {
                                     animating = true
@@ -461,17 +530,23 @@ fun StudyScreen(
                         when {
                             isQuiz -> GenderPrompt(entry)
                             rotation.value <= 90f -> {
-                                SideChip(direction == Direction.DeToEn)
+                                val isGerman = direction == Direction.DeToEn
+                                SideChip(isGerman)
                                 Text(
                                     frontText(entry, direction),
                                     style = displayStyle(frontText(entry, direction)),
                                     textAlign = TextAlign.Center,
                                 )
-                                Text(
-                                    if (direction == Direction.DeToEn) "What does it mean?" else "In German?",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    modifier = Modifier.alpha(0.6f),
-                                )
+                                // Pronunciation belongs to the German word only (D77): English
+                                // words/translations never get a German respelling underneath.
+                                if (isGerman) entry.readablePronunciation()?.let {
+                                    Text(
+                                        "/$it/",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        textAlign = TextAlign.Center,
+                                        modifier = Modifier.alpha(0.65f),
+                                    )
+                                }
                             }
                             else -> {
                                 Column(
@@ -479,28 +554,53 @@ fun StudyScreen(
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                     verticalArrangement = Arrangement.spacedBy(12.dp),
                                 ) {
-                                    SideChip(direction == Direction.EnToDe)
+                                    val isGerman = direction == Direction.EnToDe
+                                    SideChip(isGerman)
                                     Text(
                                         backText(entry, direction),
                                         style = MaterialTheme.typography.titleLarge,
                                         textAlign = TextAlign.Center,
                                     )
-                                    entry.ipa?.let {
+                                    // Only the German side gets the pronunciation (D77); in DE → EN
+                                    // the back is the English translation and must stay uncluttered.
+                                    if (isGerman) entry.readablePronunciation()?.let {
                                         Text(
                                             "/$it/",
-                                            style = MaterialTheme.typography.bodySmall,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            textAlign = TextAlign.Center,
                                             modifier = Modifier.alpha(0.65f),
                                         )
                                     }
                                     Text(
                                         "${entry.partOfSpeech.label} · ${entry.partOfSpeech.labelDe}",
                                         style = MaterialTheme.typography.labelMedium,
-                                        modifier = Modifier.alpha(0.6f),
+                                        textAlign = TextAlign.Center,
+                                        softWrap = true,
+                                        modifier = Modifier.fillMaxWidth().alpha(0.6f),
                                     )
+                                    // More lives on the card back (D77): details must not be
+                                    // reachable before the learner has tried to recall the word.
+                                    Surface(
+                                        shape = CircleShape,
+                                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.85f),
+                                        contentColor = MaterialTheme.colorScheme.onSurface,
+                                        modifier = Modifier.clickable {
+                                            cancelHandsfree()
+                                            detailsStack.add(entry)
+                                        },
+                                    ) {
+                                        Text(
+                                            "··· More",
+                                            style = MaterialTheme.typography.labelMedium,
+                                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                                        )
+                                    }
                                 }
                             }
                         }
-                        Text(
+                        // The hint lives inside the rotated layer: hide it once the card is
+                        // flipped, otherwise it shows up as a mirrored ghost (D77).
+                        if (rotation.value <= 90f) Text(
                             if (isQuiz) "Pick the article" else "Tap or press the card to reveal",
                             style = MaterialTheme.typography.bodySmall,
                             modifier = Modifier.alpha(0.45f),
@@ -511,57 +611,90 @@ fun StudyScreen(
 
             // 🔊 sits on the card's right edge, OUTSIDE the rotated layer so it never mirrors.
             // Front: reads what you see in its own language; back: reads the German word.
-            // On quiz cards (der/die/das) the audio only appears AFTER the answer is chosen —
-            // hearing "die Gewohnheit" would give the article away (D67).
+            // On the Der-Die-Das quiz it appears only AFTER answering: the front's display
+            // form includes the article ("das Haus"), so speaking it would reveal the answer.
             val speakable = if (answerVisible) backText(entry, direction) else frontText(entry, direction)
             val speakLang = when {
                 isQuiz -> SpeechLanguage.German
                 answerVisible -> if (direction == Direction.DeToEn) SpeechLanguage.English else SpeechLanguage.German
                 else -> if (direction == Direction.DeToEn) SpeechLanguage.German else SpeechLanguage.English
             }
-            if (!isQuiz || chosen != null) {
+            // 44dp tap target, 34dp visible circle (matching the flag button).
+            if (!isQuiz || answerVisible) Box(
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = 4.dp, bottom = 4.dp)
+                    .size(44.dp)
+                    .clickable {
+                        cancelHandsfree()
+                        speech.speak(speakable, speakLang)
+                    },
+                contentAlignment = Alignment.Center,
+            ) {
                 Surface(
                     shape = CircleShape,
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.92f),
                     contentColor = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier
-                        .align(Alignment.CenterEnd)
-                        .padding(end = 8.dp)
-                        .sizeIn(minWidth = 44.dp, minHeight = 44.dp)
-                        .clickable {
-                            cancelHandsfree()
-                            speech.speak(speakable, speakLang)
-                        },
+                    modifier = Modifier.size(34.dp),
                 ) {
-                    Text(
-                        "\uD83D\uDD0A",
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.padding(horizontal = 10.dp),
-                    )
+                    Box(contentAlignment = Alignment.Center) {
+                        Text(
+                            "\uD83D\uDD0A",
+                            style = MaterialTheme.typography.titleSmall,
+                        )
+                    }
                 }
             }
 
-            // Word Details (D51) on the answer side, overlaid bottom-right, outside the rotated
-            // layer so the label never appears mirrored when the card flips.
-            if (answerVisible && !isQuiz) {
-                Surface(
-                    shape = CircleShape,
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.92f),
-                    contentColor = MaterialTheme.colorScheme.onSurface,
+            // Top-right overlay: handsfree Play/Pause pill chip (vocab only) + flag button.
+            Row(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(end = 4.dp, top = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                if (!isQuiz) {
+                    Surface(
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.92f),
+                        contentColor = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.clickable {
+                            if (handsfreeRunning) cancelHandsfree() else startHandsfree()
+                        },
+                    ) {
+                        Text(
+                            if (handsfreeRunning) "\u23F8 Pause" else "\u25B6 Play",
+                            style = MaterialTheme.typography.labelSmall,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+                        )
+                    }
+                }
+                // Flag a wrong meaning/grammar (D77): top-right of the card, outside the rotated
+                // layer so it stays readable and tappable on both sides. 44dp tap target, 34dp
+                // visible circle. Opens the report sheet.
+                Box(
                     modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(end = 10.dp, bottom = 10.dp)
-                        .sizeIn(minWidth = 56.dp, minHeight = 44.dp)
+                        .size(44.dp)
                         .clickable {
                             cancelHandsfree()
-                            detailsStack.add(entry)
+                            flagTarget = entry
                         },
+                    contentAlignment = Alignment.Center,
                 ) {
-                    Text(
-                        "More",
-                        style = MaterialTheme.typography.labelMedium,
-                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 12.dp),
-                    )
+                    Surface(
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.92f),
+                        contentColor = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.size(34.dp),
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Text(
+                                "\u2691",
+                                style = MaterialTheme.typography.titleSmall,
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -576,36 +709,28 @@ fun StudyScreen(
                 },
             )
             isQuiz -> {
-                GenderFeedback(entry, chosen!!)
-                RatingRow(previews = previews, selected = ratings[index], onRate = submit)
+                GenderFeedback(
+                    entry = entry,
+                    chosen = chosen!!,
+                    onMore = {
+                        cancelHandsfree()
+                        detailsStack.add(entry)
+                    },
+                )
             }
             revealed -> RatingRow(previews = previews, selected = ratings[index], onRate = submit)
         }
 
         Spacer(Modifier.height(12.dp))
-        // Action row (D68): Previous · ·· More · Next card.
+        // Action row (D68): Previous · Next card. More sits on the card back instead (D77).
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TextButton(
-                onClick = { if (index > 0) slideTo(index - 1, directionSlide = 1f) },
-            ) { Text("Previous") }
-            Spacer(Modifier.weight(1f))
-            Surface(
-                shape = CircleShape,
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f),
-                contentColor = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.clickable {
-                    cancelHandsfree()
-                    detailsStack.add(entry)
-                },
-            ) {
-                Text(
-                    "··· More",
-                    style = MaterialTheme.typography.labelMedium,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
-                )
+            if (!isQuiz) {
+                TextButton(
+                    onClick = { if (index > 0) slideTo(index - 1, directionSlide = 1f) },
+                ) { Text("Previous") }
             }
             Spacer(Modifier.weight(1f))
             Surface(
@@ -613,7 +738,12 @@ fun StudyScreen(
                 color = MaterialTheme.colorScheme.onSurface,
                 contentColor = MaterialTheme.colorScheme.surface,
                 modifier = Modifier.clickable {
-                    if (index < session.size - 1) slideTo(index + 1, directionSlide = -1f)
+                    if (index < session.size - 1) {
+                        slideTo(index + 1, directionSlide = -1f)
+                    } else if (unrated == 0) {
+                        // Last card already rated (quiz holds here for feedback): finish.
+                        finished = true
+                    }
                 },
             ) {
                 Text(
@@ -648,6 +778,117 @@ fun StudyScreen(
                 detailsStack.add(related)
             },
         )
+    }
+
+    // Report a card issue (D77): bottom sheet with a pre-filled, editable comment; on save it
+    // appends to Documents/VocabFlash/vocabflash_flagged_cards.json for later sharing.
+    flagTarget?.let { target ->
+        val deckLabel = "${target.level.code} · ${card.mode.label}"
+        ReportCardIssueSheet(
+            word = target.displayForm,
+            onDismiss = { flagTarget = null },
+            onSave = { comment ->
+                val report = FlaggedCard(
+                    id = target.id,
+                    deck = deckLabel,
+                    word = target.displayForm,
+                    meaning = target.translations.joinToString(", "),
+                    grammarNotes = grammarSummary(target),
+                    comment = comment,
+                    flaggedAt = Clock.System.now().toString(),
+                )
+                scope.launch { flagStore.append(report) }
+                flagTarget = null
+            },
+        )
+    }
+}
+
+/** Compact one-line grammar summary stored with a flag report. */
+private fun grammarSummary(entry: Entry): String = buildList {
+    add("${entry.partOfSpeech.label} (${entry.partOfSpeech.labelDe})")
+    entry.article?.let { add("article: $it") }
+    entry.plural?.let { add("plural: $it") }
+    entry.ipa?.let { add("IPA: /$it/") }
+    if (entry.principalParts.isNotEmpty()) {
+        add("forms: " + entry.principalParts.joinToString(" – "))
+    }
+    if (entry.translations.isNotEmpty()) {
+        add("shown meaning: " + entry.translations.joinToString(", "))
+    }
+}.joinToString(" · ")
+
+/**
+ * "Report Card Issue" bottom sheet (D77): pre-filled comment the user can edit, Save Report
+ * writes the entry to user-accessible storage, Cancel dismisses without saving.
+ */
+@Composable
+private fun ReportCardIssueSheet(
+    word: String,
+    onDismiss: () -> Unit,
+    onSave: (String) -> Unit,
+) {
+    var comment by remember { mutableStateOf(DEFAULT_FLAG_COMMENT) }
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.45f))
+            .clickable(onClick = onDismiss),
+    ) {
+        Surface(
+            shape = MaterialTheme.shapes.extraLarge,
+            color = MaterialTheme.colorScheme.surface,
+            tonalElevation = 6.dp,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .clickable(enabled = false) {},
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        "Report Card Issue",
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.weight(1f),
+                    )
+                    TextButton(onClick = onDismiss) { Text("\u2715") }
+                }
+                Text(
+                    word,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.alpha(0.65f),
+                )
+                Text("What is the issue?", style = MaterialTheme.typography.labelLarge)
+                OutlinedTextField(
+                    value = comment,
+                    onValueChange = { comment = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    minLines = 2,
+                )
+                Surface(
+                    shape = MaterialTheme.shapes.medium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    contentColor = MaterialTheme.colorScheme.surface,
+                    modifier = Modifier.fillMaxWidth().clickable {
+                        onSave(comment.trim().ifEmpty { DEFAULT_FLAG_COMMENT })
+                    },
+                ) {
+                    Text(
+                        "Save Report",
+                        style = MaterialTheme.typography.labelLarge,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 14.dp),
+                    )
+                }
+                TextButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.align(Alignment.CenterHorizontally),
+                ) { Text("Cancel") }
+            }
+        }
     }
 }
 
@@ -697,6 +938,27 @@ private fun SessionDone(sessionSize: Int, onDone: () -> Unit) {
         )
         Spacer(Modifier.height(24.dp))
         Button(onClick = onDone) { Text("Back to decks") }
+    }
+}
+
+/** Final score of a quiz run (D80): correct/wrong counts and a dismiss button. */
+@Composable
+internal fun QuizSummaryScreen(title: String, correct: Int, wrong: Int, onDone: () -> Unit) {
+    val total = correct + wrong
+    val percent = if (total > 0) correct * 100 / total else 0
+    Column(
+        modifier = Modifier.fillMaxSize().padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Text("Quiz complete", style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.6.sp), modifier = Modifier.alpha(0.55f))
+        Spacer(Modifier.height(8.dp))
+        Text(title, style = MaterialTheme.typography.headlineSmall)
+        Spacer(Modifier.height(16.dp))
+        Text("$percent%", style = MaterialTheme.typography.headlineLarge)
+        Text("$correct correct \u00b7 $wrong wrong \u00b7 $total answered", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.alpha(0.75f))
+        Spacer(Modifier.height(24.dp))
+        Button(onClick = onDone) { Text("Done") }
     }
 }
 
@@ -761,9 +1023,9 @@ private fun ArticleChoices(onChoose: (String) -> Unit) {
     }
 }
 
-/** Right/wrong feedback, then the rating pills. */
+/** Right/wrong feedback; after answering, More opens Word Details for the revealed card. */
 @Composable
-private fun GenderFeedback(entry: Entry, chosen: String) {
+private fun GenderFeedback(entry: Entry, chosen: String, onMore: () -> Unit) {
     val correct = entry.article
     val isRight = chosen == correct
     val colour = ratingColor(if (isRight) Rating.Good else Rating.Again)
@@ -789,6 +1051,19 @@ private fun GenderFeedback(entry: Entry, chosen: String) {
                 textAlign = TextAlign.Center,
             )
             entry.plural?.let { Text("plural: $it", style = MaterialTheme.typography.bodyMedium) }
+            Spacer(Modifier.height(4.dp))
+            Surface(
+                shape = CircleShape,
+                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.85f),
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.clickable(onClick = onMore),
+            ) {
+                Text(
+                    "··· More",
+                    style = MaterialTheme.typography.labelMedium,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                )
+            }
         }
     }
 }
@@ -798,7 +1073,7 @@ private fun GenderFeedback(entry: Entry, chosen: String) {
  * [selected] marks the rating already chosen for this Card, so it can be changed (D52).
  */
 @Composable
-private fun RatingRow(previews: Map<Rating, Int>, selected: Rating?, onRate: (Rating) -> Unit) {
+internal fun RatingRow(previews: Map<Rating, Int>, selected: Rating?, onRate: (Rating) -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(10.dp),

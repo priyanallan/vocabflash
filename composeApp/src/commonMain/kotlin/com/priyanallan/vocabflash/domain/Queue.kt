@@ -19,8 +19,28 @@ const val SETTING_ENABLED_LEVELS: String = "enabled_levels"
 /** Setting key for the highest CEFR level the learner studies (D45). */
 const val SETTING_MAX_LEVEL: String = "max_level"
 
-/** Handsfree playback (D69): "1" = session runs unattended. */
-const val SETTING_HANDSFREE: String = "handsfree"
+/** Default cap on reviews (non-new Cards) per day (D80). Learner-adjustable in Settings. */
+const val DEFAULT_REVIEWS_PER_DAY: Int = 200
+
+/** Default number of questions in a quiz session (D80). Learner-adjustable in Settings. */
+const val DEFAULT_QUIZ_QUESTIONS: Int = 25
+
+/** Setting key for the daily review-card allowance. */
+const val SETTING_REVIEWS_PER_DAY: String = "reviews_per_day"
+
+/** Per-quiz-deck question-limit setting keys (D80). */
+const val SETTING_QUIZ_LIMIT_GENDER: String = "quiz_limit_gender"
+
+/** Setting key holding the question limit for a quiz [StudyMode], or null for vocab modes. */
+fun StudyMode.quizLimitKey(): String? = when (this) {
+    StudyMode.GenderDrill -> SETTING_QUIZ_LIMIT_GENDER
+    StudyMode.Recognition, StudyMode.Production -> null
+}
+
+/** The quiz-deck modes whose results feed the quiz scores card in My Progress (D80). */
+val QuizStudyModes: List<StudyMode> = listOf(
+    StudyMode.GenderDrill,
+)
 
 /**
  * A calendar day key (`YYYY-MM-DD`) in the given time zone.
@@ -58,6 +78,8 @@ fun buildStudyQueue(
     now: Long,
     newPerDay: Int = DEFAULT_NEW_PER_DAY,
     newIntroducedToday: Int = 0,
+    maxReviewsPerDay: Int = DEFAULT_REVIEWS_PER_DAY,
+    reviewsDoneToday: Int = 0,
 ): StudyQueue {
     val due = ArrayList<StudyCard>()
     val fresh = ArrayList<StudyCard>()
@@ -66,7 +88,8 @@ fun buildStudyQueue(
         if (info.reps == 0) fresh += card else if (info.due <= now) due += card
     }
     val remaining = (newPerDay - newIntroducedToday).coerceAtLeast(0)
-    return StudyQueue(due = due, new = fresh.take(remaining))
+    val reviewRemaining = (maxReviewsPerDay - reviewsDoneToday).coerceAtLeast(0)
+    return StudyQueue(due = due.take(reviewRemaining), new = fresh.take(remaining))
 }
 
 /**

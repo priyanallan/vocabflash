@@ -1,5 +1,14 @@
 package com.priyanallan.vocabflash.domain
 
+/** One rated Card encounter from the review log (D79). */
+data class ReviewEvent(
+    val id: Long,
+    val entryId: String,
+    val mode: StudyMode,
+    val rating: Rating,
+    val reviewedAt: Long,
+)
+
 /** At-a-glance rating of how hard a Deck currently is for the learner (D38). */
 enum class Difficulty(val label: String) {
     New("New"),

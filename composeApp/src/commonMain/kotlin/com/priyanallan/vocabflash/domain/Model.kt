@@ -78,6 +78,7 @@ data class CaseUsage(
     val case: GrammaticalCase,
     val sentence: String,
     val gloss: String? = null,
+    val en: String? = null,
 )
 
 /** Verb forms beyond the principal parts — used by the details sheet (D57). */

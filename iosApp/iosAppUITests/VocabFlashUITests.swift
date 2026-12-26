@@ -99,7 +99,7 @@ final class DesignTourTests: XCTestCase {
         shot(app, "04-home-scrolled")
 
         // Quizzes card via its subtitle.
-        let quizzes = app.staticTexts["Train all four language skills"]
+        let quizzes = app.staticTexts["Der Die Das and declension drills"]
         if quizzes.waitForExistence(timeout: 5) {
             quizzes.tap()
         } else {
@@ -118,29 +118,41 @@ final class DesignTourTests: XCTestCase {
         shot(app, "06-derdiedas")
     }
 
-    func test03MockTests() {
+    func test03ProgressAndSettings() {
         let app = launch()
-        app.swipeUp()
-        sleep(1)
-        let quizzes = app.staticTexts["Train all four language skills"]
-        if quizzes.waitForExistence(timeout: 5) {
-            quizzes.tap()
+
+        // ⋮ menu → My Progress (now the stats dashboard).
+        let menu = app.staticTexts["\u22EE"]
+        if menu.waitForExistence(timeout: 5) {
+            menu.tap()
+        }
+        let progress = app.staticTexts["My Progress"]
+        if progress.waitForExistence(timeout: 5) {
+            progress.tap()
         }
         sleep(2)
-        let mock = app.staticTexts["Telc & Goethe practice papers"]
-        if mock.waitForExistence(timeout: 5) {
-            mock.tap()
-        } else {
-            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.78)).tap()
+        shot(app, "07-progress")
+        dump(app, name: "tree-progress")
+
+        // Back, then ⋮ menu → Settings (daily limits + quiz limit steppers).
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: 0.06)).tap()
+        sleep(1)
+        let menu2 = app.staticTexts["\u22EE"]
+        if menu2.waitForExistence(timeout: 5) {
+            menu2.tap()
         }
-        shot(app, "07-mocktests")
-        dump(app, name: "tree-mocktests")
+        let settings = app.staticTexts["Settings"]
+        if settings.waitForExistence(timeout: 5) {
+            settings.tap()
+        }
+        sleep(2)
+        shot(app, "08-settings")
+        dump(app, name: "tree-settings")
     }
 
     func test04Handsfree() {
-        // NOTE: the Handsfree setting is pre-enabled in the app's SQLite DB by the host
-        // (sqlite3 … vocab.db "INSERT OR REPLACE INTO settings VALUES ('handsfree','1')")
-        // before this test runs; Compose switch values aren't reliably readable from XCUITest.
+        // Handsfree is started from the in-card ▶ Play chip (D81 — the Settings toggle
+        // was removed in favour of the on-card control).
         let app = launch()
 
         // Into the vocab deck.
@@ -149,6 +161,15 @@ final class DesignTourTests: XCTestCase {
             vocab.tap()
         } else {
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.62)).tap()
+        }
+        sleep(2)
+
+        // Start handsfree with the ▶ Play chip at the card's top-right.
+        let play = app.staticTexts["▶ Play"]
+        if play.waitForExistence(timeout: 5) {
+            play.tap()
+        } else {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.88, dy: 0.16)).tap()
         }
         sleep(2)
         shot(app, "13-handsfree-front")

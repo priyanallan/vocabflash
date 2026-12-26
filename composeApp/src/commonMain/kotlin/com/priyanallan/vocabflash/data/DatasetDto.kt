@@ -65,6 +65,7 @@ data class CaseUsageDto(
     val case: String? = null,
     val sentence: String,
     val gloss: String? = null,
+    val en: String? = null,
 )
 
 @Serializable

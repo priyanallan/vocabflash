@@ -37,6 +37,7 @@ import com.priyanallan.vocabflash.domain.ExampleSentence
 import com.priyanallan.vocabflash.domain.RelatedRelation
 import com.priyanallan.vocabflash.domain.RelatedWord
 import com.priyanallan.vocabflash.domain.readableExamples
+import com.priyanallan.vocabflash.domain.readablePronunciation
 
 private val LABEL_COLUMN = 104.dp
 
@@ -52,9 +53,11 @@ fun WordDetailsSheet(
     onOpenRelated: (String) -> Unit,
 ) {
     val examples = entry.readableExamples()
+    // Only show case-usage rows that carry an English meaning under the German sentence.
+    val caseUsages = entry.caseUsages.filter { !it.en.isNullOrBlank() }
     val hasContent = entry.related.isNotEmpty() ||
         examples.isNotEmpty() ||
-        entry.caseUsages.isNotEmpty() ||
+        caseUsages.isNotEmpty() ||
         entry.conjugation != null ||
         entry.principalParts.isNotEmpty() ||
         entry.plural != null
@@ -74,49 +77,72 @@ fun WordDetailsSheet(
                 .fillMaxWidth()
                 .clickable(enabled = false) {},
         ) {
-            SelectionContainer {
-                Column(
+            Box(Modifier.fillMaxWidth()) {
+                SelectionContainer {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .verticalScroll(rememberScrollState())
+                            .padding(start = 24.dp, end = 24.dp, top = 24.dp, bottom = 24.dp),
+                    ) {
+                        Header(
+                            word = entry.displayForm,
+                            meaning = entry.translations.joinToString(", ").ifBlank { null },
+                            pronunciation = entry.readablePronunciation(),
+                        )
+
+                        if (entry.related.isNotEmpty()) {
+                            SectionDivider()
+                            SectionTitle("Related words")
+                            RelatedTable(entry.related, onOpenRelated)
+                        }
+
+                        if (examples.isNotEmpty()) {
+                            SectionDivider()
+                            SectionTitle("Examples")
+                            ExampleBullets(examples)
+                        }
+
+                        if (entry.conjugation != null || entry.principalParts.isNotEmpty() || entry.plural != null) {
+                            SectionDivider()
+                            SectionTitle("Grammar")
+                            VerbTable(entry)
+                        }
+
+                        if (caseUsages.isNotEmpty()) {
+                            SectionDivider()
+                            SectionTitle("Case usage")
+                            CaseTable(caseUsages.take(2))
+                        }
+
+                        if (!hasContent) {
+                            SectionDivider()
+                            Text(
+                                "No extra details for this word yet.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                modifier = Modifier.alpha(0.7f),
+                            )
+                        }
+
+                        Spacer(Modifier.height(8.dp))
+                    }
+                }
+                // Floating close button: pinned to the sheet's top-right so it stays reachable
+                // (and the sheet dismissible) while the content is scrolled to the bottom.
+                Surface(
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    tonalElevation = 3.dp,
+                    shadowElevation = 2.dp,
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(24.dp)
-                        .verticalScroll(rememberScrollState()),
+                        .align(Alignment.TopEnd)
+                        .padding(16.dp)
+                        .size(48.dp)
+                        .clickable(onClick = onClose),
                 ) {
-                Header(entry.displayForm, onClose)
-
-                if (entry.related.isNotEmpty()) {
-                    SectionDivider()
-                    SectionTitle("Related words")
-                    RelatedTable(entry.related, onOpenRelated)
-                }
-
-                if (examples.isNotEmpty()) {
-                    SectionDivider()
-                    SectionTitle("Examples")
-                    ExampleBullets(examples)
-                }
-
-                if (entry.conjugation != null || entry.principalParts.isNotEmpty() || entry.plural != null) {
-                    SectionDivider()
-                    SectionTitle("Grammar")
-                    VerbTable(entry)
-                }
-
-                if (entry.caseUsages.isNotEmpty()) {
-                    SectionDivider()
-                    SectionTitle("Case usage")
-                    CaseTable(entry.caseUsages.take(2))
-                }
-
-                if (!hasContent) {
-                    SectionDivider()
-                    Text(
-                        "No extra details for this word yet.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.alpha(0.7f),
-                    )
-                }
-
-                Spacer(Modifier.height(8.dp))
+                    Box(contentAlignment = Alignment.Center) {
+                        Text("\u00D7", style = MaterialTheme.typography.headlineSmall)
+                    }
                 }
             }
         }
@@ -124,24 +150,27 @@ fun WordDetailsSheet(
 }
 
 @Composable
-private fun Header(word: String, onClose: () -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
+private fun Header(word: String, meaning: String?, pronunciation: String?) {
+    Column(Modifier.fillMaxWidth().padding(end = 56.dp)) {
+        Text(
+            "WORD DETAILS",
+            style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 2.sp),
+            color = MaterialTheme.colorScheme.primary,
+        )
+        Text(word, style = MaterialTheme.typography.headlineMedium)
+        pronunciation?.let {
             Text(
-                "WORD DETAILS",
-                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 2.sp),
-                color = MaterialTheme.colorScheme.primary,
+                "/$it/",
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.alpha(0.65f),
             )
-            Text(word, style = MaterialTheme.typography.headlineMedium)
         }
-        Surface(
-            shape = CircleShape,
-            color = MaterialTheme.colorScheme.surfaceVariant,
-            modifier = Modifier.size(48.dp).clickable(onClick = onClose),
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                Text("\u00D7", style = MaterialTheme.typography.headlineSmall)
-            }
+        meaning?.let {
+            Text(
+                it,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.alpha(0.75f),
+            )
         }
     }
 }
@@ -288,6 +317,13 @@ private fun CaseTable(usages: List<CaseUsage>) {
                 value = {
                     Column {
                         Text(usage.sentence, style = MaterialTheme.typography.bodyLarge)
+                        usage.en?.let {
+                            Text(
+                                it,
+                                style = MaterialTheme.typography.bodyMedium,
+                                modifier = Modifier.alpha(0.75f),
+                            )
+                        }
                         usage.gloss?.let {
                             Text(
                                 it,

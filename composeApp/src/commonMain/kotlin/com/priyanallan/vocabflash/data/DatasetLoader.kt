@@ -8,8 +8,11 @@ import com.priyanallan.vocabflash.domain.GrammaticalCase
 import com.priyanallan.vocabflash.domain.Level
 import com.priyanallan.vocabflash.domain.PartOfSpeech
 import com.priyanallan.vocabflash.domain.RelatedRelation
+import com.priyanallan.vocabflash.domain.Pronunciation
 import com.priyanallan.vocabflash.domain.RelatedWord
 import com.priyanallan.vocabflash.resources.Res
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 
@@ -25,7 +28,9 @@ private val json = Json { ignoreUnknownKeys = true }
 @OptIn(ExperimentalResourceApi::class)
 suspend fun loadBundledDataset(): List<Entry> = runCatching {
     val text = Res.readBytes(DATASET_PATH).decodeToString()
-    json.decodeFromString<DatasetFileDto>(text).entries.mapNotNull { it.toDomain() }
+    withContext(Dispatchers.Default) {
+        json.decodeFromString<DatasetFileDto>(text).entries.mapNotNull { it.toDomain() }
+    }
 }.getOrElse { SampleEntries }
 
 internal fun DatasetEntryDto.toDomain(): Entry? {
@@ -63,13 +68,15 @@ internal fun DatasetEntryDto.toDomain(): Entry? {
         plural = plural,
         principalParts = principalParts,
         translations = translations,
-        ipa = ipa.firstOrNull()?.trim('/'),
+        ipa = ipa.firstOrNull()?.let { Pronunciation.normalizeIpa(it) },
         examples = examples.map { ExampleSentence(de = it.de, en = it.en, source = it.source) },
         related = related.mapNotNull { dto ->
             relationOf(dto.relation)?.let { RelatedWord(word = dto.word, relation = it) }
         },
         caseUsages = caseUsage.mapNotNull { dto ->
-            caseOf(dto.case)?.let { CaseUsage(case = it, sentence = dto.sentence, gloss = dto.gloss) }
+            caseOf(dto.case)?.let {
+                CaseUsage(case = it, sentence = dto.sentence, gloss = dto.gloss, en = dto.en)
+            }
         },
         conjugation = verb?.let {
             Conjugation(

@@ -286,6 +286,62 @@ video's colour language across the app; ink text stays readable on every pastel.
 **D75. On der/die/das cards the 🔊 button appears only after the answer is chosen** — hearing the
 noun with its article would give the answer away. Flip cards keep audio on both sides.
 
+### Round 16 — Wortig parity port (UI, Handsfree, Settings, Progress)
+
+The private local Wortig app evolved 30 commits past its skeleton. All **licence-clean** differences
+were ported back into public vocabflash; vocabulary data untouched; nothing Goethe/telc/ÖSD-derived
+was ported (checked at the end — see D83).
+
+**D76. Port scope — parity, minus the licensed features.** Ported: pronunciation respelling, flag-a-
+card, KeepScreenOn, the handsfree rework, quiz feedback flow, study-card polish, home/settings UI,
+daily limits + quiz limits, the review log and the My Progress dashboard. Excluded on licence
+grounds: Wortig's mock-test suite (Goethe/telc/ÖSD papers), Wortig's Goethe/telc dataset and its
+attribution text, and the Wortig brand mark (the app keeps its own headline, no image logo). The
+Deklination deck stays Wortig-only for now (D82).
+
+**D77. Pronunciation respelling on the card.** The raw IPA from Kaikki/Wiktionary is normalized at
+dataset load (`Pronunciation.normalizeIpa` — first variant, strips `/…/`, `[…]`) and rendered as a
+readable English respelling (`/fair-OOR-za-khen/`) under the German word only — front of flip cards,
+quiz feedback, word details and related-word peek. Deliberately lossy: hyphenated syllables,
+primary-stressed syllable in caps.
+
+**D78. Flag a card.** ⚑ button on the study card's top-right (44dp target) opens a report sheet; the
+report appends to `Documents/VocabFlash/vocabflash_flagged_cards.json` (Android via MediaStore so it
+appears in the system Files app; iOS via the app Documents folder, exposed in the Files app with
+`UIFileSharingEnabled`). One valid JSON array, read-modify-write, tolerates corruption silently.
+
+**D79. Review log + My Progress dashboard.** `review_log` table (migration 3) records every rated
+Card encounter; in-session re-rating updates the row instead of duplicating. The Progress screen
+becomes a stats dashboard: coverage ring, level bars, 7-day upcoming load, per-mode breakdown,
+current/longest streak, 14-day activity chart, accuracy, quiz scores — all computed from the
+persisted cards + review log (`buildProgressStats`, pure and unit-tested).
+
+**D80. Daily limits + quiz limits (Anki-style).** Settings gains "Daily limits" (new cards 0–500
+step 5, max reviews/day default 200, range 0–1000 step 5) and "Quiz questions per session" (default
+25 per quiz, over-limit values warned against the available question count and capped at runtime).
+`buildStudyQueue` caps due cards by the day's remaining review allowance; `daily_stats` gains a
+`reviews_done` counter (migration 4). Review Deck, Quizzes and handsfree-full do not eat the
+allowances.
+
+**D81. Handsfree moves onto the card; Settings toggle removed.** The session starts from a ▶ Play /
+⏸ Pause pill chip on the card's top-right; handsfree now also offers a "play everything" mode that
+ignores the daily quotas (Reviews with `applyDailyLimit = false` still play the full session).
+`KeepScreenOn` holds the display awake while running. The 1s-gap two-utterance pacing (D73) is
+unchanged. The Handsfree Settings row is gone — the on-card control is the single source of truth.
+
+**D82. Quiz feedback flow + trimmed Quizzes.** Der Die Das auto-rates on pick (Good/Again via the
+review log) but holds the correct/incorrect feedback until "Next card"; quizzes never navigate
+backwards; a per-session summary shows the score. The Quizzes screen lists only Der Die Das (with
+its per-session limit), and the Mock Tests shell card/screen is **removed** from the public app
+entirely — mock tests remain a Wortig-only feature pending open exam data. The Deklination deck
+(curated, licence-clean) also stays Wortig-only for now.
+
+**D83. Licence review of the port.** Nothing Wortig-licensed was copied: no MockTest code/DTO/screens,
+no `mocktests.json`, no Wortig `dataset.json`, no Wortig attribution text (which cites Goethe/telc/
+ÖSD), no Wortig brand asset. The attribution screen keeps vocabflash's own open-source list
+(german-cefr-wordlist MIT, Kaikki/Wiktionary CC BY-SA, Tatoeba CC BY 2.0 FR, OdeNet CC BY-SA,
+UD CC BY-SA, Poppins OFL). Flag-file constants renamed from the Wortig branding to VocabFlash.
+
 **D15. Onboarding — single screen: level picker + "study all my levels" toggle.**
 Level selection only filters which Entries become Cards; freely changeable. Placement quiz deferred.
 

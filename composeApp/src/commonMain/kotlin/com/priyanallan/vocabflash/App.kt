@@ -27,13 +27,17 @@ import androidx.compose.ui.unit.dp
 import com.priyanallan.vocabflash.data.SampleEntries
 import com.priyanallan.vocabflash.data.loadBundledDataset
 import com.priyanallan.vocabflash.data.loadBundledGrammar
+import com.priyanallan.vocabflash.domain.DEFAULT_QUIZ_QUESTIONS
 import com.priyanallan.vocabflash.domain.Entry
 import com.priyanallan.vocabflash.domain.GrammarContent
 import com.priyanallan.vocabflash.domain.GrammarConcept
 import com.priyanallan.vocabflash.domain.Level
 import com.priyanallan.vocabflash.domain.StudyCard
+import com.priyanallan.vocabflash.domain.StudyMode
 import com.priyanallan.vocabflash.domain.SupportedLevels
 import com.priyanallan.vocabflash.domain.genderDrillCards
+import com.priyanallan.vocabflash.domain.genderDrillCount
+import com.priyanallan.vocabflash.domain.quizLimitKey
 import com.priyanallan.vocabflash.domain.studyCards
 import com.priyanallan.vocabflash.platform.PlatformBackHandler
 import com.priyanallan.vocabflash.db.ProgressRepository
@@ -43,7 +47,6 @@ import com.priyanallan.vocabflash.ui.AttributionsScreen
 import com.priyanallan.vocabflash.ui.LibraryScreen
 import com.priyanallan.vocabflash.ui.GrammarConceptScreen
 import com.priyanallan.vocabflash.ui.GrammarGridScreen
-import com.priyanallan.vocabflash.ui.MockTestsScreen
 import com.priyanallan.vocabflash.ui.ProgressScreen
 import com.priyanallan.vocabflash.ui.QuizzesScreen
 import com.priyanallan.vocabflash.ui.ReviewDeckScreen
@@ -51,14 +54,13 @@ import com.priyanallan.vocabflash.ui.SettingsScreen
 import com.priyanallan.vocabflash.ui.StudyScreen
 
 
-/** Destinations. `Decks` is the home screen (D33/D68 — the three-deck library). */
+/** Destinations. `Decks` is the home screen (D33/D68 — the library). */
 sealed interface Screen {
     data object Decks : Screen
     data class Study(val level: Level) : Screen
     data object Review : Screen
     data object ReviewStudy : Screen
     data object Quizzes : Screen
-    data object MockTests : Screen
     data class QuizStudy(val title: String, val cards: List<StudyCard>) : Screen
     data object Progress : Screen
     data object Settings : Screen
@@ -105,15 +107,25 @@ private fun AppRoot(
     var maxLevel by remember(repository) {
         mutableStateOf(repository?.maxLevel() ?: SupportedLevels.last())
     }
-    var handsfreeOn by remember(repository) { mutableStateOf(repository?.handsfree() ?: false) }
     val visibleEntries = remember(entries, maxLevel) {
         entries.filter { it.level.ordinal <= maxLevel.ordinal }
     }
     // Used by Word Details to open a related word without disturbing the study queue (D51/Q4).
     val entryByLemma = remember(entries) { entries.associateBy { it.lemma.lowercase() } }
+    // Max available questions per quiz deck, for the Settings over-limit warning (D80).
+    val quizMax = remember(visibleEntries) {
+        mapOf(StudyMode.GenderDrill.quizLimitKey()!! to genderDrillCount(visibleEntries))
+    }
 
-    // Back target: a grammar detail goes back to the grammar grid; anything else to Decks (D50).
-    val backTarget: Screen = if (screen is Screen.GrammarDetail) Screen.Grammar else Screen.Decks
+    // Back target: a grammar detail goes back to the grammar grid; the Quizzes stack
+    // unwinds one level; anything else goes to Decks (D50).
+    val current: Screen = screen
+    val backTarget: Screen = when (val s = current) {
+        is Screen.GrammarDetail -> Screen.Grammar
+        is Screen.QuizStudy -> Screen.Quizzes
+        is Screen.Quizzes -> Screen.Decks
+        else -> Screen.Decks
+    }
     PlatformBackHandler(enabled = screen !is Screen.Decks) { screen = backTarget }
     val grammarById = remember(grammar) { grammar.concepts.associateBy { it.id } }
     // Scroll positions are hoisted above the `when` so they survive leaving a screen's
@@ -175,15 +187,17 @@ private fun AppRoot(
                 )
                 is Screen.Quizzes -> QuizzesScreen(
                     entries = visibleEntries,
+                    repository = repository,
                     onOpenDerDieDas = {
+                        val limit = repository?.quizLimit(StudyMode.GenderDrill.quizLimitKey()!!)
+                            ?: DEFAULT_QUIZ_QUESTIONS
                         screen = Screen.QuizStudy(
                             title = "Der Die Das",
-                            cards = genderDrillCards(visibleEntries).shuffled(),
+                            cards = genderDrillCards(visibleEntries).shuffled()
+                                .take(limit.coerceAtMost(genderDrillCount(visibleEntries))),
                         )
                     },
-                    onOpenMockTests = { screen = Screen.MockTests },
                 )
-                is Screen.MockTests -> MockTestsScreen(entries = visibleEntries)
                 is Screen.QuizStudy -> StudyScreen(
                     cards = s.cards,
                     repository = repository,
@@ -214,7 +228,6 @@ private fun AppRoot(
                     cards = studyCards(visibleEntries),
                     repository = repository,
                     lookupEntry = { word -> entryByLemma[word.lowercase()] },
-                    handsfree = handsfreeOn,
                     onDone = { screen = Screen.Decks },
                 )
                 is Screen.Review -> ReviewDeckScreen(
@@ -230,7 +243,6 @@ private fun AppRoot(
                     repository = repository,
                     applyDailyLimit = false,
                     lookupEntry = { word -> entryByLemma[word.lowercase()] },
-                    handsfree = handsfreeOn,
                     onDone = { screen = Screen.Review },
                 )
                 is Screen.Progress -> ProgressScreen(repository, entries)
@@ -243,11 +255,7 @@ private fun AppRoot(
                     },
                     darkTheme = darkTheme,
                     onToggleTheme = onToggleTheme,
-                    handsfree = handsfreeOn,
-                    onHandsfreeChange = { on ->
-                        handsfreeOn = on
-                        repository?.setHandsfree(on)
-                    },
+                    quizMax = quizMax,
                 )
                 is Screen.Attributions -> AttributionsScreen()
             }
@@ -263,7 +271,6 @@ private fun titleFor(screen: Screen): String = when (screen) {
     is Screen.Review -> "Review"
     is Screen.ReviewStudy -> "Review"
     is Screen.Quizzes -> "Quizzes"
-    is Screen.MockTests -> "Mock Tests"
     is Screen.QuizStudy -> screen.title
     is Screen.Progress -> "My Progress"
     is Screen.Settings -> "Settings"
