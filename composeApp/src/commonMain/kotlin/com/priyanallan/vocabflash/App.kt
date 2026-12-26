@@ -307,7 +307,7 @@ private fun AppRoot(
 }
 
 private fun titleFor(screen: Screen): String = when (screen) {
-    is Screen.Decks -> "Wort"
+    is Screen.Decks -> "Wortschatz"
     is Screen.Study -> "${screen.level.code} Deck"
     is Screen.Grammar -> "Grammar"
     is Screen.GrammarDetail -> "Grammar"
